@@ -1,0 +1,6 @@
+services:
+  randomizer:
+    image: bg3-character-randomizer:local
+    build: .
+    ports:
+      - "127.0.0.1:${BG3_PORT:-5180}:8080"

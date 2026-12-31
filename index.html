@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101018" />
+    <meta
+      name="description"
+      content="Roll a Baldur’s Gate 3 party with a personal challenge and a shareable level 1–12 build for each character."
+    />
+    <link rel="icon" href="/die.svg" />
+    <title>Fateforge · BG3 Character Randomizer</title>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav class="wrap">
+        <div class="brand"><img src="/die.svg" alt="" width="34" height="38" />Fateforge</div>
+        <button id="history"><i data-icon="history"></i>Roll history</button>
+        <button id="help"><i data-icon="help"></i>How it works</button>
+      </nav>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div class="eyebrow">Baldur’s Gate 3</div>
+        <h1>Character Randomizer</h1>
+      </div>
+      <div class="layout">
+        <form id="settings" class="panel">
+          <div class="tools">
+            <h2><i data-icon="sliders"></i>Roll settings</h2>
+            <button id="reset" type="button" title="Reset settings"><i data-icon="reset"></i>Reset</button>
+          </div>
+          <fieldset>
+            <legend>Party size</legend>
+            <div id="size"></div>
+          </fieldset>
+          <div id="filters"></div>
+          <details id="advanced">
+            <summary><i data-icon="adjust"></i>Advanced settings<i data-icon="chevron"></i></summary>
+            <div class="advanced">
+              <p class="label">Primary class weights</p>
+              <small>Relative odds for a random primary class.</small>
+              <div id="weights"></div>
+              <button type="button" id="pool" class="outline">Subclass pool</button>
+            </div>
+          </details>
+          <p id="error" role="alert"></p>
+          <button type="submit" id="roll" class="gold"></button>
+        </form>
+        <section id="results" aria-label="Generated characters">
+          <div class="toolbar">
+            <button id="overview" class="outline" title="Party overview" aria-label="Party overview">
+              <i data-icon="party"></i>
+            </button>
+            <div id="party" role="group" aria-label="Select a party member"></div>
+            <button
+              id="reroll"
+              class="outline"
+              title="Reroll this character"
+              aria-label="Reroll this character"
+            >
+              <i data-icon="reroll"></i>
+            </button>
+            <button id="export" class="outline"><i data-icon="export"></i>Export PNG</button>
+          </div>
+          <article id="sheet" class="panel"></article>
+        </section>
+      </div>
+    </main>
+    <footer class="wrap">
+      Fan-made for Baldur’s Gate 3 · Patch 8 <span>◆</span> Rules from
+      <a href="https://bg3.wiki/wiki/Classes" target="_blank" rel="noreferrer">bg3.wiki</a>
+    </footer>
+    <dialog id="modal" aria-labelledby="modal-title">
+      <div class="tools">
+        <h2 id="modal-title"></h2>
+        <button id="close" aria-label="Close"><i data-icon="close"></i></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div id="notice" role="status"></div>
+  </body>
+</html>

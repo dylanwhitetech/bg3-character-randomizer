@@ -1,0 +1,7 @@
+*
+!index.html
+!package.json
+!package-lock.json
+!src/
+!public/
+!nginx.conf
