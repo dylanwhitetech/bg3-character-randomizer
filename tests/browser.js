@@ -48,6 +48,7 @@ try {
     assert.match(await help.innerText(), /Built on dice rolls and game rules/i)
     assert.match(await help.innerText(), /AI helped develop Fateforge/)
     assert.match(await help.innerText(), /uses no AI to generate characters/)
+    const quickHelp = await help.locator('h3, p').allTextContents()
     assert.equal(await help.getByRole('link', { name: /source code/i }).getAttribute('href'),
       'https://github.com/dylanwhitetech/bg3-character-randomizer')
     assert(await page.locator('#modal').evaluate((el) => el.scrollWidth <= el.clientWidth))
@@ -55,12 +56,13 @@ try {
     const guide = page.locator('dialog.guide')
     assert.equal(await guide.locator('#modal-title').innerText(), 'Fateforge guide')
     assert.match(await guide.innerText(), /500 quirks/)
-    assert.match(await guide.innerText(), /AI helped develop Fateforge/)
-    assert.match(await guide.innerText(), /uses no AI when you play/)
+    const sections = await guide.locator('#content h3, #content p').allTextContents()
+    const start = sections.indexOf(quickHelp[0])
+    assert.deepEqual(sections.slice(start, start + quickHelp.length), quickHelp)
     const checks = guide.locator('details')
     assert.equal(await checks.locator('pre').isVisible(), false)
     await checks.locator('summary').click()
-    assert.match(await checks.innerText(), /npm run audit:wiki/)
+    assert.match(await checks.innerText(), /rollParty\(3490/)
     assert(await checks.locator('pre').isVisible())
     await checks.locator('summary').click()
     const example = guide.getByRole('link', { name: /full example sheet/ })
@@ -70,7 +72,7 @@ try {
     assert.equal(await png.locator('img').evaluate((img) => img.naturalWidth), 1760)
     await png.close()
     const jumps = guide.locator('a[href^="#"]')
-    assert.equal(await jumps.count(), 6)
+    assert.equal(await jumps.count(), 7)
     for (const link of await jumps.all()) {
       const target = await link.getAttribute('href')
       await link.click()
@@ -79,7 +81,7 @@ try {
     assert(await guide.locator('#content').evaluate((el) => el.scrollWidth <= el.clientWidth))
     assert.match(
       await guide.getByText('class reference').getAttribute('href'),
-      /github\.com\/.+\/docs\/rules\.md$/,
+      /github\.com\/.+\/docs\/rules\.md#level-requirements$/,
     )
     await page.click('#back')
     assert(await page.locator('#read-guide').isVisible())

@@ -1,8 +1,8 @@
 import './style.css'
 import { classes, races } from './rules.js'
 import { defaults, rollParty, rollCharacter, classKey } from './generator.js'
-import { icon, sheet, savePng, wikiLink } from './sheet.js'
-import guide from '../docs/fateforge-guide.md'
+import { icon, sheet, savePng } from './sheet.js'
+import guide, { quickHelp } from '../docs/fateforge-guide.md'
 import exampleUrl from '../docs/persuasive-mind-weaver.png'
 
 const $ = (id) => document.getElementById(id)
@@ -260,6 +260,11 @@ function showGuide() {
       .replaceAll(' ', '-')
     heading.tabIndex = -1
   }
+  prepareHelpLinks(body)
+  $('back').focus()
+}
+
+function prepareHelpLinks(body) {
   const repo = 'https://github.com/dylanwhitetech/bg3-character-randomizer/blob/main/docs/'
   for (const link of body.querySelectorAll('a')) {
     const href = link.getAttribute('href')
@@ -273,30 +278,18 @@ function showGuide() {
       continue
     }
     if (href.endsWith('.png')) link.href = exampleUrl
-    else if (href === 'http://localhost:5180') link.href = location.origin
     else link.href = new URL(href, repo).href
     link.target = '_blank'
     link.rel = 'noreferrer'
   }
-  $('back').focus()
 }
 
 function showHelp() {
   modal(
     'How it works',
-    `
-  <button id="read-guide" class="outline">${icon('help')} Read the full Fateforge guide</button>
-  <h3>Built on dice rolls and game rules</h3>
-  <p>Your browser rolls from local tables of classes, spells and feats, then picks a fitting line from 500 prewritten quirks. We test sample builds against rules from ${wikiLink('Classes', 'BG3.wiki')}.</p>
-  <p>AI helped develop Fateforge and write the quirks. Fateforge uses no AI to generate characters. Every roll happens locally, without accounts or tracking.</p>
-  <h3>Roll one character or a party</h3>
-  <p>Choose a party size and roll. On Explorer difficulty, set <strong>Class mix</strong> to <strong>Single class</strong>. Use the group icon to compare sheets. The circular arrows reroll just the selected character using the original settings.</p>
-  <h3>Follow the sheet</h3>
-  <p>Start with the first class listed. The title and quirk are optional roleplay ideas. Starting scores already include the +2 and +1 bonuses. Follow one row per level and choose skills, prepared spells, replacements and any unlisted options yourself.</p>
-  <h3>Keep a favorite</h3>
-  <p><strong>Roll history</strong> remembers up to 20 rolls in this browser. Use <strong>Export PNG</strong> to keep an exact copy of the selected sheet or share it on Discord.</p>
-  <p>Inspired by <a href="https://github.com/jokaah/bg3_random_build" target="_blank" rel="noreferrer">jokaah’s random build generator</a>. <a href="https://github.com/dylanwhitetech/bg3-character-randomizer" target="_blank" rel="noreferrer">Explore the source code</a>.</p>`,
+    `<button id="read-guide" class="outline">${icon('help')} Read the full Fateforge guide</button>${quickHelp}`,
   )
+  prepareHelpLinks($('content'))
   $('read-guide').onclick = showGuide
 }
 $('help').onclick = showHelp
