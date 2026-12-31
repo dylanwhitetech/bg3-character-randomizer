@@ -201,7 +201,7 @@ export function rollCharacter(seed, settings = {}, previous = []) {
   }
   const usedDescriptions = new Set(previous.map((p) => p.description))
   // Draw flavor last so changing title or quirk options never changes a build.
-  const theme = themeFor({ classes: path, race, random, usedDescriptions })
+  const theme = themeFor({ classes: path, race, known, random, usedDescriptions })
   return { seed, ancestry: ancestry.name, race, background, scores, classes: path, steps, ...theme }
 }
 

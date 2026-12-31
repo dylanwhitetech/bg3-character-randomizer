@@ -1,4 +1,8 @@
 import { races } from './rules.js'
+import { adventure } from './quirks/adventure.js'
+import { roleplay } from './quirks/roleplay.js'
+import { combat } from './quirks/combat.js'
+import { titleWords, suffixes } from './titleWords.js'
 
 // Each subclass provides a motif and a role for the title, then a quirk and its matching line.
 // The words are flavor. They never select an additional subclass or spend a level.
@@ -349,7 +353,6 @@ const identities = {
 // Class quirks can come from a secondary class. The third value is a minimum class level.
 const habits = {
   Barbarian: [
-    ['Nudist', 'Refuse to wear armor or clothes - it only slows you down!'],
     ['Doorbreaker', 'Try your shoulder before you try the handle.'],
     ['Reckless', 'Treat the words “I dare you” as a legally binding contract.', 2],
   ],
@@ -431,6 +434,7 @@ const ancestry = {
 }
 
 const open = [
+  ['Nudist', 'Refuse to wear armor or clothes - it only slows you down!'],
   ['Heroic', 'Save as many people as the game reasonably allows, even when it is inconvenient.'],
   ['Lonewolf', 'Minimize companion recruitment and handle things yourself. Do not put anyone else in danger.'],
   ['Raiding', 'Side against the Grove or otherwise take the crueler Act 1 route.'],
@@ -470,46 +474,102 @@ const open = [
   ['Sleepy', 'Call for a long rest as soon as the road starts going uphill.'],
   ['Vengeful', 'Hunt down whoever hurt your favorite companion. The list includes that one ladder.'],
   ['Pacifist', 'Talk your way out of every fight you can. Run very convincingly from the rest.'],
+  ...adventure,
+  ...roleplay,
+  // Common actions, including attacks with suitable equipment, are available across classes.
+  ...combat.throwing,
+  ...combat.melee,
+  ...combat.ranged,
+  ...combat.unarmed,
+  ...combat.stealth,
 ]
 
 const heritage = new Map(
   races.flatMap(({ name, subraces }) => [name, ...subraces].map((label) => [label, ancestry[name]])),
 )
 const martial = new Set(['Barbarian', 'Fighter', 'Monk', 'Paladin', 'Ranger', 'Rogue'])
-const suffixes = {
-  martial: ['Skirmisher', 'Vanguard', 'Raider'],
-  caster: ['Spellweaver', 'Invoker', 'Channeler'],
-  hybrid: ['Spellblade', 'Battlemage', 'Warden'],
+
+// Match the completed character's spells, including ancestry and multiclass grants.
+// Never add spells for flavor.
+const spellTags = {
+  fire: [
+    'Fire Bolt', 'Burning Hands', 'Produce Flame', 'Hellish Rebuke', 'Searing Smite',
+    'Flame Blade', 'Flaming Sphere', 'Scorching Ray', 'Fireball', 'Wall of Fire',
+    'Fire Shield', 'Flame Strike', 'Chromatic Orb', 'Glyph of Warding',
+  ],
+  cold: [
+    'Ray of Frost', 'Ice Knife', 'Armour of Agathys', 'Hunger of Hadar', 'Ice Storm',
+    'Cone of Cold', 'Fire Shield', 'Chromatic Orb', 'Glyph of Warding',
+  ],
+  lightning: [
+    'Shocking Grasp', 'Witch Bolt', 'Call Lightning', 'Lightning Bolt', 'Lightning Arrow',
+    'Chain Lightning', 'Chromatic Orb', 'Glyph of Warding',
+  ],
+  healing: ['Healing Word', 'Mass Healing Word', 'Cure Wounds', 'Mass Cure Wounds', 'Warden of Vitality'],
+  summoning: [
+    'Find Familiar', 'Animate Dead', 'Create Undead', 'Conjure Minor Elemental',
+    'Conjure Elemental', 'Flaming Sphere',
+  ],
 }
 
-// One pool per character. A quirk is just a title word and a matching line of flavor.
-export function quirksFor(classes, race) {
-  const pool = []
+function capabilities(classes, known) {
+  const tags = new Set()
+  if (known.size) tags.add('magic')
+  for (const [tag, spells] of Object.entries(spellTags)) {
+    if (spells.some((spell) => known.has(spell))) tags.add(tag)
+  }
+  for (const { name, levels, subclass } of classes) {
+    if (name === 'Bard') tags.add('performance')
+    if (name === 'Paladin' && levels >= 2) tags.add('magic')
+    // Lay on Hands or access to prepared healing, which the player picks in game.
+    if (['Paladin', 'Cleric', 'Druid'].includes(name)) tags.add('healing')
+    if (subclass === 'Beast Master') tags.add('summoning')
+  }
+  return tags
+}
+
+export function quirksFor(classes, race, known = new Set()) {
+  const personal = []
   for (const { name, subclass, levels } of classes) {
-    if (subclass) pool.push(identities[name][subclass].slice(2))
+    if (subclass) personal.push(identities[name][subclass].slice(2))
     for (const [word, text, minimum = 1] of habits[name]) {
-      if (levels >= minimum) pool.push([word, text])
+      if (levels >= minimum) personal.push([word, text])
     }
   }
-  if (heritage.has(race)) pool.push(heritage.get(race))
-  return pool
+  if (heritage.has(race)) personal.push(heritage.get(race))
+  const shared = [...open]
+  for (const tag of capabilities(classes, known)) shared.push(...combat[tag])
+  return { personal, shared }
 }
 
-export function themeFor({ classes, race, random, usedDescriptions = new Set() }) {
-  const pick = (list) => list[Math.floor(random() * list.length)]
-  const fresh = ([, text]) => !usedDescriptions.has(text)
-  const personal = quirksFor(classes, race).filter(fresh)
-  const [word, description] = pick(personal.length && random() < 0.65 ? personal : open.filter(fresh))
+const pick = (list, random) => list[Math.floor(random() * list.length)]
+
+// Keep the familiar subclass pairing in rotation. Otherwise roll both words independently.
+export function titleFor(word, classes, random) {
   const [main, second] = classes
-  const [motif, role] = identities[main.name][main.subclass]
-  const alternative = second?.subclass && identities[second.name][second.subclass][0]
-  const hook = alternative && random() < 0.5 ? alternative : motif
-  const parts = [word, hook, role]
-  const groups = new Set(classes.map((c) => (martial.has(c.name) ? 'martial' : 'caster')))
-  const group = groups.size > 1 ? 'hybrid' : [...groups][0]
+  const source = second?.subclass && random() < 0.5 ? second : main
+  const signature = random() >= 0.85
+  const hook = identities[source.name][source.subclass][0]
+  const motif = signature && hook !== word
+    ? hook
+    : pick(titleWords[source.name].motifs.filter((s) => s !== word), random)
+  const parts = [word, motif]
+  const fits = (s) => !parts.includes(s) && [...parts, s].join(' ').length <= 41
+  const role = identities[main.name][main.subclass][1]
+  parts.push(signature && fits(role) ? role : pick(titleWords[main.name].roles.filter(fits), random))
   if (random() < 0.45) {
-    const endings = suffixes[group].filter((s) => !parts.includes(s) && [...parts, s].join(' ').length <= 41)
-    if (endings.length) parts.push(pick(endings))
+    const groups = new Set(classes.map((c) => (martial.has(c.name) ? 'martial' : 'caster')))
+    const group = groups.size > 1 ? 'hybrid' : [...groups][0]
+    const endings = suffixes[group].filter(fits)
+    if (endings.length) parts.push(pick(endings, random))
   }
-  return { title: parts.join(' '), description }
+  return parts.join(' ')
+}
+
+export function themeFor({ classes, race, known, random, usedDescriptions = new Set() }) {
+  const { personal, shared } = quirksFor(classes, race, known)
+  const fresh = ([, text]) => !usedDescriptions.has(text)
+  const favored = random() < 0.15 ? personal.filter(fresh) : []
+  const [word, description] = pick(favored.length ? favored : shared.filter(fresh), random)
+  return { title: titleFor(word, classes, random), description }
 }

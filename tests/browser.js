@@ -47,6 +47,7 @@ try {
     await page.click('#read-guide')
     const guide = page.locator('dialog.guide')
     assert.equal(await guide.locator('#modal-title').innerText(), 'Fateforge guide')
+    assert.match(await guide.innerText(), /500 quirks/)
     const example = guide.getByRole('link', { name: /full example sheet/ })
     const [png] = await Promise.all([page.waitForEvent('popup'), example.click()])
     await png.waitForSelector('img')

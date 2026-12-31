@@ -37,21 +37,21 @@ The app has no server-side character API, account system, database, vector index
 
 ## Follow a real roll
 
-This example uses seed **105**, one character, Single class, Barbarian and the remaining default settings.
+This example uses seed **924**, one character, Single class, Barbarian and the remaining default settings.
 
 | Step | What happens | Example result |
 | --- | --- | --- |
-| 1. Roll | [main.js](../src/main.js) reads the filters and gets a random starting number from the browser. | The example fixes that number at 105 so it can be reproduced. |
+| 1. Roll | [main.js](../src/main.js) reads the filters and gets a random starting number from the browser. | The example fixes that number at 924 so it can be reproduced. |
 | 2. Choose a path | [generator.js](../src/generator.js) filters subclasses, chooses a supported split and assigns each class its own level count. | Barbarian 12, with Giant at Barbarian 3. |
-| 3. Create the character | The generator rolls ancestry and background, then assigns the 27-point starting array by ability priority. | Red Dragonborn, Noble. STR 16, DEX 14, CON 16, INT 10, WIS 10, CHA 8. |
-| 4. Fill levels | [rules.js](../src/rules.js) selects class features and feats. [spells.js](../src/spells.js) selects eligible spells. [features.js](../src/features.js) supplies automatic milestones for otherwise empty rows. | Mobile at 4, Sentinel at 8 and Great Weapon Master at 12. No spells to pick. |
-| 5. Add flavor | [themes.js](../src/themes.js) pairs a quirk with a short description and adds class words to its title. This happens after all game choices. | **Nudist Storm Berserker** · “Refuse to wear armor or clothes - it only slows you down!” The actual subclass is Giant. |
+| 3. Create the character | The generator rolls ancestry and background, then assigns the 27-point starting array by ability priority. | High Elf, Sage. STR 16, DEX 14, CON 16, INT 10, WIS 10, CHA 8. |
+| 4. Fill levels | [rules.js](../src/rules.js) selects class features and feats. [spells.js](../src/spells.js) selects eligible spells. [features.js](../src/features.js) supplies automatic milestones for otherwise empty rows. | Minor Illusion from High Elf at 1, Sentinel at 4, Tough at 8 and Savage Attacker at 12. |
+| 5. Add flavor | [themes.js](../src/themes.js) checks the completed path, ancestry and known spells, selects a fresh quirk and adds [title words](../src/titleWords.js). | **Nudist Storm Berserker** · “Refuse to wear armor or clothes - it only slows you down!” The actual subclass is Giant. |
 | 6. Display and share | [sheet.js](../src/sheet.js) renders the data. Export uses a fixed-width copy of that sheet in the browser. | One 1,760-pixel-wide PNG, saved locally. |
 
 Reproduce that exact character in the project folder with Node 24.
 
 ```sh
-node --input-type=module -e "import { rollParty } from './src/generator.js'; console.dir(rollParty(105, {size: 1, count: 1, primary: 'Barbarian'})[0], {depth: null})"
+node --input-type=module -e "import { rollParty } from './src/generator.js'; console.dir(rollParty(924, {size: 1, count: 1, primary: 'Barbarian'})[0], {depth: null})"
 ```
 
 ### Party rolls and history

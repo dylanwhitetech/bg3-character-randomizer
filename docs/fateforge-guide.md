@@ -114,11 +114,14 @@ If a roll fails, check that you have enabled at least as many **different classe
 
 ### How the title and description fit together
 
-The [theme catalog](../src/themes.js) pairs each of 140 quirks with a word that starts the title. With fresh options available, 65% of draws use a quirk tied to the character’s class, unlocked subclass or ancestry. The rest draw from quirks anyone can have. The party skips descriptions it already used.
+The first word of the title tells you which of the **500 quirks** you rolled. In **Persuasive Mind Weaver**, *Persuasive* supplies the line about talking your way into places. Each quirk has its own line. Party members always get different ones.
 
-In **Persuasive Mind Weaver**, *Persuasive* supplies the line about talking your way into places. *Mind Weaver* comes from the Enchantment School. Multiclass characters can borrow a word from their second subclass. Some rolls add a final word like *Spellblade* for the mix of classes.
+The [theme generator](../src/themes.js) reads the finished build and makes two independent choices.
 
-For example, **Nudist Storm Berserker** can be a Giant Barbarian. “Berserker” is part of the nickname. Giant is the subclass on the level plan. The quirk is yours to play up or ignore, and it never changes your stats or choices.
+1. **Pick a quirk.** There’s a 15% chance to draw from your class, unlocked subclass or ancestry. Otherwise you draw from the shared pool. Everyone has access to 327 quirks about [camp and travel](../src/quirks/adventure.js), [social situations](../src/quirks/roleplay.js) and [common actions](https://bg3.wiki/wiki/Actions#Lists_of_common_actions). Another 70 [combat and performance quirks](../src/quirks/combat.js) open up for matching abilities. For example, learning [Chromatic Orb](https://bg3.wiki/wiki/Chromatic_Orb) makes fire, cold and lightning jokes possible. Your character can get those abilities from a secondary class, too.
+2. **Finish the nickname.** Each class has [12 flavor words and 10 roles](../src/titleWords.js). Most rolls mix those words freely. About 15% use a subclass pairing like *Mind Weaver*. A second unlocked subclass can lend the first of those words. There’s a 45% chance to try adding a final word like *Spellblade* from 12 endings for the class mix. The generator skips repeats and keeps titles within 41 characters.
+
+Any class can roll **Nudist**. In **Nudist Storm Berserker**, “Berserker” is part of the nickname. Giant can still be your actual Barbarian subclass. Play up the joke or ignore it. Your stats and level choices stay the same.
 
 ## Where the app runs and what it saves
 
