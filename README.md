@@ -6,15 +6,53 @@ Inspired by [jokaah’s BG3 Random Build Generator](https://github.com/jokaah/bg
 
 ## Run locally
 
-With Docker Desktop running, open a terminal in this directory and run
+### Prerequisites and dependencies
+
+- Install and start [Docker Desktop](https://docs.docker.com/compose/install/) on Windows, macOS or Linux. It includes Docker Compose. On Windows, use Linux containers. On Linux, Docker Engine with the Compose plugin also works.
+- Use a modern web browser. Chrome and Edge are good choices for PNG export.
+- Use an internet connection for the first build to download the images and packages. Once built, Fateforge can run offline.
+
+Docker installs the dependencies listed in [package.json](package.json) using [package-lock.json](package-lock.json). You can skip installing Node.js, npm and Baldur’s Gate 3 on the host computer. Git is optional.
+
+### Install Fateforge
+
+**1. Get the files.** [Download the ZIP](https://github.com/dylanwhitetech/bg3-character-randomizer/archive/refs/heads/main.zip), extract it, then open a terminal in the folder containing `compose.yaml`. On Windows, right-click inside that folder and choose **Open in Terminal**.
+
+If you prefer Git, run these commands instead.
+
+```sh
+git clone https://github.com/dylanwhitetech/bg3-character-randomizer.git
+cd bg3-character-randomizer
+```
+
+**2. Build and start the app.** Run this from the folder containing `compose.yaml`. The first build can take a few minutes.
 
 ```sh
 docker compose up --build -d
 ```
 
-Open [localhost:5180](http://localhost:5180). Compose binds only to IPv4 loopback. To change the port, set `BG3_PORT` before starting Compose. Stop the app with `docker compose down`.
+**3. Open [localhost:5180](http://localhost:5180)** on the same computer. You should see **Roll settings** and a character sheet. Open **How it works** for a quick start and a link to the full player guide.
 
-In the app, open **How it works** for a quick start or **Read the full Fateforge guide** for a worked example.
+The default setup listens only on `127.0.0.1`. To show friends a character on another device, share the exported PNG.
+
+### Stop, restart or update
+
+Run these commands from the same folder with Docker running.
+
+| Goal | What to do |
+| --- | --- |
+| Stop Fateforge | Run `docker compose down`. This removes the container but keeps the built image. |
+| Start it again | Run `docker compose up -d`, then reopen the app. |
+| Update | For a Git clone, run `git pull --ff-only`. For a ZIP install, download and extract the latest ZIP and replace the old project files, keeping any local `.env`. Repeat [step 2](#install-fateforge) to rebuild. |
+
+### Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| Docker is missing or cannot connect | Start Docker Desktop and wait for the engine to be ready. Open a new terminal and check `docker compose version` and `docker info`. |
+| Compose cannot find a configuration file | Open the extracted folder containing `compose.yaml` and `Dockerfile`. The ZIP may have an extra outer folder. |
+| Port 5180 is in use | Add `BG3_PORT=5181` to a plain text file named `.env` beside `compose.yaml`. Repeat step 2 and open [localhost:5181](http://localhost:5181). [Roll history](docs/fateforge-guide.md#where-the-app-runs-and-what-it-saves) is separate for each port. |
+| The page won’t open | Check `docker compose ps` for a healthy `randomizer` service and the mapped port. Run `docker compose logs randomizer` for startup errors. |
 
 ## Documentation
 
@@ -24,7 +62,7 @@ The root files cover project setup and contributor guidance. Player and technica
 
 | Topic | Where to edit | What belongs there |
 | --- | --- | --- |
-| Getting started and development | [Run locally](#run-locally) and [Validate and develop](#validate-and-develop) | Docker setup, ports, development commands and test procedures |
+| Getting started and development | [Run locally](#run-locally) and [Validate and develop](#validate-and-develop) | Prerequisites, installation, updates, troubleshooting and development commands |
 | Agent workflow | [AGENTS.md](AGENTS.md) | Project constraints and checks for coding agents |
 | Playing Fateforge | [Player guide](docs/fateforge-guide.md) | Both help views, controls, sheet walkthrough, roll odds, quirks, history and export |
 | Character rules | [Character progression](docs/rules.md) | Supported races, classes, subclasses, non-spell choices, level requirements and their sources |
@@ -36,7 +74,7 @@ Keep proposed features in [GitHub issues](https://github.com/dylanwhitetech/bg3-
 
 ## Validate and develop
 
-Use Node 24 and npm. `npm ci` installs locked dependencies. `npm run dev` starts Vite. `npm run build` builds the static app.
+For development outside Docker, install [Node.js](https://nodejs.org/en/download) 24 and npm. Run `npm ci` in the project folder to install the locked dependencies. `npm run dev` starts Vite and prints the local URL. `npm run build` builds the static app.
 
 | Command | What it checks |
 | --- | --- |
