@@ -1,12 +1,12 @@
 # Fateforge
 
-A local Baldur’s Gate 3 character randomizer for one to four custom characters. Each roll pairs a thematic title with a short character story. Each sheet includes a level 1–12 path and a one-page PNG export.
+A local Baldur’s Gate 3 character randomizer for one to four custom characters. Each roll pairs a thematic title with a matching roleplay quirk. Each sheet includes a level 1–12 path and a one-page PNG export.
 
-[Read the Fateforge guide](docs/fateforge-guide.md) for a walkthrough of a Wizard 10 / Fighter 2 roll, including its starting scores, level choices and story. In the app, open **How it works → Read the full Fateforge guide**.
+[Read the Fateforge guide](docs/fateforge-guide.md) for a walkthrough of a Wizard 10 / Fighter 2 roll, including its starting scores, level choices and quirk. In the app, open **How it works → Read the full Fateforge guide**.
 
-> **Silent Palm of Falling Oaks**<br>
-> Way of the Open Hand · Monk 12<br>
-> The monastery still tells the story of the day its smallest pupil put the biggest oak in the courtyard on its back.
+> **Nudist Storm Berserker**<br>
+> Giant · Barbarian 12<br>
+> Refuse to wear armor or clothes - it only slows you down!
 
 ## Run locally
 
@@ -28,7 +28,9 @@ Open [localhost:5180](http://localhost:5180). Compose binds only to IPv4 loopbac
 
 ## Design and scope
 
-- Inspired by [jokaah’s generator](https://github.com/jokaah/bg3_random_build), Fateforge pairs each build with one of 140 original descriptions. The [party generation guide](docs/fateforge-guide.md#how-fateforge-builds-a-party) explains the class weights, level splits and theme selection.
+[Architecture and roll flow](docs/architecture.md) shows how Docker, the browser and the wiki checks fit together.
+
+- Inspired by [jokaah’s generator](https://github.com/jokaah/bg3_random_build), Fateforge pairs each build with one of 140 quirks. The [party generation guide](docs/fateforge-guide.md#how-fateforge-builds-a-party) explains the class weights, level splits and theme selection.
 - The [character rules](docs/rules.md) and [spell rules](docs/spells.md) document the Patch 8 data and link to sources. [BG3.wiki](https://bg3.wiki/) is a community reference. It is the project’s rules authority. The [character creation](https://bg3.wiki/wiki/Character_creation) page explains the 27-point budget, bonuses and backgrounds. We omit origin-specific backgrounds.
 - Coverage includes 11 races, 31 final ancestry choices, 12 classes and 57 directly selectable subclasses. [Oathbreaker](https://bg3.wiki/wiki/Oathbreaker) requires a story action. Select single class for [Explorer difficulty](https://bg3.wiki/wiki/Classes#Multiclassing). Multiclass builds use two to four distinct classes. Classes taken for fewer levels than their subclass threshold stay unlabelled at subclass level.
 - The generator samples a small set of level splits with a primary class of at least five levels. With the full pool, Any mix uses class-count weights of 32/46/18/4 percent. The default primary weights are 25/35/40 for martial, caster and hybrid. Hybrid here means Ranger or Paladin. The remaining classes favor shared starting abilities. A party prefers different primary classes when possible.

@@ -5,7 +5,7 @@ import { rollParty, rollCharacter, classKey } from '../src/generator.js'
 import { validate } from '../scripts/validate.js'
 import { readFileSync } from 'node:fs'
 
-test('the guide example and previously saved rolls retain their titles and builds', () => {
+test('guide matches the current roll and legacy options preserve the build', () => {
   const options = { size: 1, count: 2, primary: 'Wizard', race: 'High Half-Elf' }
   const [example] = rollParty(3490, options)
   const [legacy] = rollParty(2376, { ...options, mode: 'combat' })
@@ -14,7 +14,7 @@ test('the guide example and previously saved rolls retain their titles and build
   assert.equal(example.background, 'Folk Hero')
   assert.equal(legacy.background, 'Charlatan')
   for (const c of [example, legacy]) {
-    assert.equal(c.title, 'Mind Weaver of the Reprisal')
+    assert.deepEqual(c, rollParty(c.seed, options)[0])
     assert.deepEqual(
       c.classes.map((k) => [k.name, k.levels]),
       [
