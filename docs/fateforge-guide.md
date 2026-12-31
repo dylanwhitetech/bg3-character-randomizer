@@ -1,22 +1,22 @@
 # How Fateforge works
 
-Fateforge gives one to four Baldur’s Gate 3 players a character with a quirk and a plan from level 1 to 12. You can also roll several characters for yourself and pick a favorite. Each sheet assumes a custom character in the unmodded Patch 8 game.
+Roll one to four custom characters for Baldur’s Gate 3, pick a favorite and follow its sheet from level 1 to 12. Fateforge uses the unmodded Patch 8 rules. You can share the sheets with friends who don’t have the app.
 
 [First roll](#roll-your-first-character) · [Controls](#controls-and-defaults) · [Reading a sheet](#how-to-read-a-character-sheet) · [Generation rules](#how-fateforge-builds-a-party) · [Storage](#where-the-app-runs-and-what-it-saves) · [Validation](#what-the-checks-establish)
 
-> **Persuasive Mind Weaver**<br>
-> High Half-Elf · Folk Hero · Wizard 10 (Enchantment School) / Fighter 2<br>
-> Talk your way into places you have absolutely no reason to be. Improvise the reason once inside.
+### Built on dice rolls and game rules
 
-[Open the full example sheet (PNG)](persuasive-mind-weaver.png). This character spends ten levels studying enchantment, then takes two Fighter levels. The title and its one-liner give you a starting point for roleplay. The class line tells you which levels to take.
+Think of a roll as a series of dice tables. Your browser picks a class, checks which options are available as you level up, then draws a matching line from 500 prewritten quirks. The rules and tables ship with the app. You can [explore the source code](https://github.com/dylanwhitetech/bg3-character-randomizer) and see what goes into a roll.
+
+AI helped develop Fateforge and write the roleplaying text. **Fateforge uses no AI when you play.** Rolling, restoring a party and exporting a sheet all happen locally, without prompts, accounts or tracking. Automated tests check sample builds against the rules we’ve recorded from [BG3.wiki](https://bg3.wiki/).
 
 ## Roll your first character
 
-1. **Open Fateforge on the host computer.** If the app is stopped, run `docker compose up --build -d` from the project folder. Open [localhost:5180](http://localhost:5180). The first visit rolls four characters. On later visits, the app opens the most recent saved roll.
-2. **Decide how many sheets you want.** Set **Party size** to 1 for yourself or up to 4 for a group. To try a build like the example, choose **Two classes**, **Wizard** and **High Half-Elf**. These settings leave the second class, level split and quirk up to chance.
-3. **Select Roll character or Roll party.** For a party, use the group icon to compare everyone's titles, builds and descriptions. Select an entry or a class tab to open a full sheet.
-4. **Create your character in BG3.** Use the race, background, starting abilities and first class on the sheet. Follow one numbered row each time you level up. Pick skills, expertise, appearance, prepared spells, replacements and any unlisted options yourself.
-5. **Share a sheet.** Select a character and choose **Export PNG**. The browser downloads one image with all 12 levels. Repeat for each player you want to send a sheet to.
+1. **Look at the first party.** Your first visit rolls four characters automatically. On a narrow screen, scroll past **Roll settings** to see them. Use **Party overview** (the group icon) to compare the builds and quirks. Select an entry or a class tab to read a sheet.
+2. **Choose a new roll.** Set **Party size** to 1 for a single sheet or up to 4 for a group. Leave the other settings open for a surprise. Choose **Roll character** or **Roll party** to apply the settings.
+3. **Keep the ones you like.** Select a character and use **Reroll this character** (the circular arrows) to replace just that member. This uses the settings from the original roll.
+4. **Create a custom character in BG3.** Match the ancestry, background, first class and starting abilities. Follow row 1 at creation and the next row each time you level up. You choose appearance, skills, expertise, prepared spells, spell replacements and anything the sheet leaves open.
+5. **Save or share.** Choose **Export PNG** to download the selected sheet with all 12 levels. Repeat for each character, then send the images to your group.
 
 If you play on [Explorer difficulty](https://bg3.wiki/wiki/Classes#Multiclassing), choose **Single class**. The game disables multiclassing on that difficulty.
 
@@ -27,27 +27,33 @@ If you play on [Explorer difficulty](https://bg3.wiki/wiki/Classes#Multiclassing
 | Control | Default | What changes |
 | --- | --- | --- |
 | Party size | 4 | Generates one to four sheets. |
-| Class mix | Any mix | Choose one to four classes per character, or let each member roll independently. |
+| Class mix | Any mix | Set the number of classes on each sheet or let it vary across the party. |
 | Primary class | Any class | Fixes the starting class for everyone. Other classes can still appear in later levels. |
 | Race | Any race | Leave it open, select a race and let Fateforge choose its subrace, or select an exact ancestry such as High Half-Elf. |
 | Advanced settings → Primary class weights | Martial 25, Caster 35, Hybrid 40 | Sets relative odds for the starting class group. Choosing a specific primary class overrides these weights. |
 | Advanced settings → Subclass pool | All 57 selected | Only checked subclasses can appear. Unchecking every subclass of a class removes that class entirely, even from short multiclass paths. |
 
-**To roll a particular subclass**, select its primary class and leave only the desired subclass checked under that class. Keep other classes enabled if you want to multiclass. For example, to start as an Enchantment Wizard, leave only Enchantment School checked under Wizard. Select **Apply selection**, then roll.
+**Want a specific subclass?** For an Enchantment Wizard, set **Primary class** to **Wizard**. Open **Advanced settings → Subclass pool** and uncheck every Wizard option except **Enchantment School**. Keep other classes enabled if you want to multiclass. Choose **Apply selection**, then roll. You’ll take the subclass when its level comes up.
 
 ### Which action should I use?
 
 | I want to… | What to do |
 | --- | --- |
-| Change the filters and generate a new party | Edit the settings and select **Roll party**. Editing the form alone leaves the displayed characters intact. |
+| Apply new filters | Choose **Roll character** or **Roll party**. Editing the form alone leaves the current sheets intact. |
 | Replace one character and keep the others | Select that member and use the circular arrows. This uses the party’s **original settings**, including the original subclass pool. |
 | Go back to an earlier party | Open **Roll history** and select an entry to restore its sheets and settings. Each single-member reroll also creates a history entry. |
 | Clear my filters | Select **Reset**. This restores the defaults in the form. Roll again when ready. |
-| Keep an exact copy for a campaign | Export the PNG. History keeps the last 20 rolls in this browser and can change when the generator is updated. |
+| Keep an exact copy for a campaign | Export the PNG. History rebuilds the sheet and may change after an app update. |
 
 ## How to read a character sheet
 
-The heading describes the finished build. **Starting abilities** are the values at character creation. **Level progression** tells you how to get from one to the other.
+> **Persuasive Mind Weaver**<br>
+> High Half-Elf · Folk Hero · Wizard 10 (Enchantment School) / Fighter 2<br>
+> Talk your way into places you have absolutely no reason to be. Improvise the reason once inside.
+
+[Open the full example sheet (PNG)](persuasive-mind-weaver.png). The class line shows the finished level 12 build in play order. Start as a Wizard, take ten Wizard levels in total, then switch to Fighter. The title and one-liner are optional roleplay ideas.
+
+To try a similar build, choose **Two classes**, **Wizard** and **High Half-Elf**. The second class, level split, background and quirk can all vary.
 
 ### Where the starting scores come from
 
@@ -82,15 +88,21 @@ Read the left-hand number as your **character level**. The number beside a class
 
 Why is there no Fighter subclass or third feat? [Fighter](https://bg3.wiki/wiki/Fighter) unlocks a subclass at Fighter 3. This build stops at Fighter 2. [Feats](https://bg3.wiki/wiki/Feats) normally arrive at class levels 4, 8 and 12, with extra picks at Fighter 6 and Rogue 10. Neither class in this example reaches its own level 12.
 
-**Automatic** calls out a feature you receive without spending a choice. **No rolled choice** means Fateforge has no selection to recommend for that row. Follow any remaining prompts in the game. The [class reference](rules.md) covers subclass timing and other decisions. The [spell reference](spells.md) explains labels such as Learn, Any school, Secret and Arcanum.
+### What the labels mean
+
+- **Learn** lists spells to add at that level. For a Wizard, these go in the spellbook. Decide which spells to prepare in game.
+- **Automatic** highlights a feature you gain on a row with no rolled decisions. The sheet omits many automatic benefits.
+- **No rolled choice** means Fateforge has no selection to suggest for that level. Follow any prompts the game gives you.
+
+The [class reference](rules.md) covers subclass timing and other decisions. The [spell reference](spells.md) explains **Any school**, **Secret** and **Arcanum**.
 
 ## How Fateforge builds a party
 
 1. **Filter the options.** The [generator](../src/generator.js) starts with the enabled subclasses grouped by class. The catalog covers 12 classes and 57 directly selectable subclasses. [Oathbreaker](https://bg3.wiki/wiki/Oathbreaker) requires breaking an oath during play. Barbarian and Sorcerer have separate Wild Magic entries.
-2. **Choose a level split.** With the full pool, **Any mix** uses the odds below. If you enable fewer classes, the generator drops impossible counts and redistributes their odds proportionally. Each supported split for the chosen count is equally likely.
-3. **Choose the classes.** The first class gets at least five levels. Fateforge prefers a primary class the party has yet to use. When a class repeats, it prefers an unused primary subclass where possible. Later classes must be distinct within that character. Classes that share a key ability with the primary class get better odds.
+2. **Choose a class count.** With the full pool, **Any mix** uses the odds below. With fewer classes, the generator drops impossible counts and redistributes their odds proportionally.
+3. **Choose classes and levels.** Fateforge prefers a starting class the party hasn’t used yet. It gives each supported split for the chosen count equal odds. The first class gets at least five levels. If two characters start with the same class, the generator favors different subclasses. Later classes must be distinct within that character. Classes that share a key ability with the primary class get better odds.
 4. **Choose ancestry and background.** With no race filter, Fateforge rolls one of 11 races, then a subrace if applicable. This gives each race equal odds, so the 31 final ancestry options have different odds. It also picks one of 11 custom-character backgrounds.
-5. **Fill the 12 rows.** [Class rules](../src/rules.js) and [spell selection](../src/spells.js) use each class’s own level. The generator tracks feats and fighting styles across the character to avoid duplicates. It also tries to avoid spending spell choices on spells already known.
+5. **Assign scores and fill the 12 rows.** The build determines where the starting scores go. [Class rules](../src/rules.js) and [spell selection](../src/spells.js) use each class’s own level. The generator tracks feats and fighting styles across the character to avoid duplicates. It also tries to avoid spending spell choices on spells already known.
 6. **Give the character a title and a quirk.** The generator chooses a description that fits the build and skips any already used by the party.
 
 | Classes per character | Any mix odds with all classes enabled | Supported level splits in play order |
@@ -108,7 +120,9 @@ Why is there no Fighter subclass or third feat? [Fighter](https://bg3.wiki/wiki/
 | Caster | Bard, Cleric, Druid, Sorcerer, Warlock, Wizard | 35 |
 | Hybrid | Paladin, Ranger | 40 |
 
-The generator picks an eligible group by weight, then a class within that group. **Hybrid** here means a Paladin or Ranger start. A single-class Ranger qualifies. Setting Martial to zero prevents a random Fighter start, but a Wizard can still take Fighter levels. To exclude Fighter everywhere, uncheck all Fighter subclasses.
+The generator first looks for unused starting classes, then picks an eligible group by weight and a class within that group. The weights apply to the group as a whole. **Hybrid** here means a Paladin or Ranger start. A single-class Ranger qualifies.
+
+Setting Martial to zero prevents a random Fighter start, but a Wizard can still take Fighter levels. To exclude Fighter everywhere, uncheck all Fighter subclasses.
 
 If a roll fails, check that you have enabled at least as many **different classes** as your selected mix requires. Then check that the selected primary class is enabled, or that at least one enabled group has positive weight when using **Any class**.
 
@@ -116,26 +130,36 @@ If a roll fails, check that you have enabled at least as many **different classe
 
 The first word of the title tells you which of the **500 quirks** you rolled. In **Persuasive Mind Weaver**, *Persuasive* supplies the line about talking your way into places. Each quirk has its own line. Party members always get different ones.
 
-The [theme generator](../src/themes.js) reads the finished build and makes two choices.
+The [theme generator](../src/themes.js) picks a group of quirks after all game choices are complete. If that group has no unused lines, it falls back to the shared group.
 
-1. **Pick a quirk.** The generator gives 25% of rolls a class, subclass or ancestry quirk. Another 40% draw from [combat and performance habits](../src/quirks/combat.js) that match the build’s training, fighting styles, feats or spells. The remaining 35% draw from 277 shared ideas about [adventuring](../src/quirks/adventure.js), [companions and choices](../src/quirks/roleplay.js). This shared pool also covers cases where a preferred pool has no unused lines.
-2. **Finish the nickname.** Each class has [12 flavor words and 10 roles](../src/titleWords.js). Most rolls mix those words freely. About 15% use a subclass pairing like *Mind Weaver*. A second unlocked subclass can lend the first of those words. Only subclass pairings and builds that mix martial and caster classes have a 45% chance to try a fourth word like *Spellblade*. Titles stay within 41 characters.
+| First pick | What can come up |
+| --- | --- |
+| 25% · Class, subclass or ancestry | **Extravagant** requires at least two [Sorcerer](https://bg3.wiki/wiki/Sorcerer) levels. “Spend your sorcery points like somebody else is paying for them.” |
+| 40% · Combat or performance | [These habits](../src/quirks/combat.js) use your training, fighting styles, feats and spells. For example, [Chromatic Orb](https://bg3.wiki/wiki/Chromatic_Orb) opens up fire, cold and lightning quirks. |
+| 35% · Shared | Any build can draw from 277 ideas, including **Nudist**, [camp habits](../src/quirks/adventure.js) and [story choices](../src/quirks/roleplay.js). Some lines hint at campaign decisions. |
 
-For example, **Extravagant** tells you to spend your sorcery points like somebody else is paying for them. It only appears once you have at least two [Sorcerer](https://bg3.wiki/wiki/Sorcerer) levels. Learning [Chromatic Orb](https://bg3.wiki/wiki/Chromatic_Orb) opens up fire, cold and lightning quirks. Some lines suggest gear to look for or choices to make if the opportunity comes up. They can hint at campaign decisions.
-
-Any class can roll **Nudist**. In **Nudist Storm Berserker**, “Berserker” is part of the nickname. Giant can still be your actual Barbarian subclass. Play up the joke or ignore it. Your stats and level choices stay the same.
+The remaining [title words](../src/titleWords.js) come from your classes. Your second subclass can lend a word, and some titles get an extra ending like *Spellblade*. In **Nudist Storm Berserker**, “Berserker” is a nickname. If the class line says **Barbarian 12 (Giant)**, choose Giant. The quirk never changes your abilities or level choices.
 
 ## Where the app runs and what it saves
 
-[Docker Compose](../compose.yaml) serves the app on the host computer. The browser runs the generator using bundled rules. Rolling works offline once the app is installed. Friends can use the exported images without running Fateforge. The default localhost address only works on the host computer.
+Open [localhost:5180](http://localhost:5180) on the computer running Fateforge. Once installed, the app works without internet access. The default address only works on that computer. To view a sheet on your phone, send yourself the exported PNG.
 
-[Roll history](../src/main.js) saves the settings, a starting number called a seed, and the sequence of individual rerolls in browser storage. Fateforge rebuilds the party from those inputs when you open a saved roll. Updates to the theme catalog can change the title and quirk of a saved character. Clearing site data removes the saved history. The [PNG exporter](../src/sheet.js) creates a 1,760-pixel-wide image locally and adjusts its height to fit the sheet.
+[Roll history](../src/main.js) keeps up to 20 entries in this browser when storage is available. On your next visit, Fateforge opens the most recent roll. Each entry stores the settings, a starting number called a seed, and any individual rerolls. The same inputs reproduce the same party with the same generator version.
 
-See the [architecture and roll flow](architecture.md) for a diagram of the app.
+Clearing site data removes the history. Updates to rules or quirks can change a replayed sheet. **Export PNG** preserves the sheet as you see it today, including the title and quirk. The [exporter](../src/sheet.js) creates a 1,760-pixel-wide image locally and adjusts its height to fit all 12 levels.
+
+For setup, see the [local installation instructions](../README.md#run-locally). The [architecture and roll flow](architecture.md) shows how the app works.
 
 ## What the checks establish
 
 [BG3.wiki](https://bg3.wiki/) is the project’s reference for game mechanics. The weights, supported splits, ability priorities, 11-feat pool and character quirks are Fateforge design choices. Ability Improvement is outside the current feat pool.
+
+Normal rolls use the rules bundled with the app. A separate [manual audit](../scripts/audit.js) compares selected rules with the wiki. Opening a wiki link takes you to that site. Nothing gets looked up online as part of a roll.
+
+The default simulation checks 10,000 sheets. It can catch an early subclass, an extra feat or a spell outside a class’s list. It can’t tell you how well the party fights together, guarantee access to equipment or confirm every choice in the game client.
+
+<details>
+<summary>Run the checks and reproduce the example with Node 24</summary>
 
 Maintainers can run these checks from the project folder after [installing the development dependencies](../README.md#validate-and-develop).
 
@@ -146,12 +170,7 @@ Maintainers can run these checks from the project folder after [installing the d
 | To check for wiki changes | `npm run audit:wiki` | Compares the local data with live wiki tables and option names, then runs the simulation. |
 | After a layout or export change | `npm run test:ui` | Uses Chromium against the running app to check desktop and mobile layouts, visible choices and PNG downloads. |
 
-The [audit](../scripts/audit.js) can catch an early subclass, an extra feat or a spell outside a class’s list. It cannot establish how well a party fights together, guarantee access to loot or confirm every choice in the game client.
-
-<details>
-<summary>Reproduce the example from the project folder with Node 24</summary>
-
-The browser chooses a fresh seed on each roll. To inspect the exact example with the generator version used for this guide, run the following command.
+To inspect the example from this guide, run the following command from the project folder.
 
 ```sh
 node --input-type=module -e "import { rollParty } from './src/generator.js'; console.dir(rollParty(3490, { size: 1, count: 2, primary: 'Wizard', race: 'High Half-Elf' })[0], { depth: null })"

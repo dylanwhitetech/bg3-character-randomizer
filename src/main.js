@@ -286,17 +286,16 @@ function showHelp() {
     'How it works',
     `
   <button id="read-guide" class="outline">${icon('help')} Read the full Fateforge guide</button>
-  <h3>Roll your party</h3>
-  <p>Roll to apply your settings to every new sheet. Use the group icon to compare your characters or select a class tab for a full sheet. The circular arrows reroll just that member with the party’s original settings. Export PNG saves the selected sheet.</p>
-  <h3>Follow the build</h3>
-  <p>Start a custom character. Each starting score already includes the bonus shown. Follow the numbered rows in order. The number beside a class is its own level. Multiclassing requires a difficulty other than Explorer. Extra Attack from multiple martial classes doesn’t stack.</p>
-  <p>Follow the class line for the actual build. Pick skills, expertise, prepared spells, replacements and any unlisted choices yourself.</p>
-  <h3>Play the part</h3>
-  <p>Each title starts with one of 500 quirks. Anyone can roll Nudist, while spell jokes depend on your abilities. The one-liner is yours to play up or ignore. It never changes the build.</p>
-  <h3>Tune your odds</h3>
-  <p>Any mix favors one or two classes. Primary weights group Fighter, Rogue, Barbarian and Monk as martial, Paladin and Ranger as hybrid, and the others as casters. A specific primary overrides weights. We favor different primary classes within a party.</p>
-  <h3>Sources</h3>
-  <p>Based on the community wiki for ${wikiLink('Classes', 'classes')}, ${wikiLink('Races', 'races')} and ${wikiLink('Feats', 'feats')}. Oathbreaker requires a story action and is omitted. Inspired by <a href="https://github.com/jokaah/bg3_random_build" target="_blank" rel="noreferrer">jokaah’s random build generator</a>.</p>`,
+  <h3>Built on dice rolls and game rules</h3>
+  <p>Your browser rolls from local tables of classes, spells and feats, then picks a fitting line from 500 prewritten quirks. We test sample builds against rules from ${wikiLink('Classes', 'BG3.wiki')}.</p>
+  <p>AI helped develop Fateforge and write the quirks. Fateforge uses no AI to generate characters. Every roll happens locally, without accounts or tracking.</p>
+  <h3>Roll one character or a party</h3>
+  <p>Choose a party size and roll. On Explorer difficulty, set <strong>Class mix</strong> to <strong>Single class</strong>. Use the group icon to compare sheets. The circular arrows reroll just the selected character using the original settings.</p>
+  <h3>Follow the sheet</h3>
+  <p>Start with the first class listed. The title and quirk are optional roleplay ideas. Starting scores already include the +2 and +1 bonuses. Follow one row per level and choose skills, prepared spells, replacements and any unlisted options yourself.</p>
+  <h3>Keep a favorite</h3>
+  <p><strong>Roll history</strong> remembers up to 20 rolls in this browser. Use <strong>Export PNG</strong> to keep an exact copy of the selected sheet or share it on Discord.</p>
+  <p>Inspired by <a href="https://github.com/jokaah/bg3_random_build" target="_blank" rel="noreferrer">jokaah’s random build generator</a>. <a href="https://github.com/dylanwhitetech/bg3-character-randomizer" target="_blank" rel="noreferrer">Explore the source code</a>.</p>`,
   )
   $('read-guide').onclick = showGuide
 }
