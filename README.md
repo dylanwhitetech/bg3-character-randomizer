@@ -2,6 +2,8 @@
 
 A local Baldur’s Gate 3 character randomizer for one to four custom characters. Each roll starts with an evocative title and a challenge to try in combat, in dialogue or through equipment. Each sheet includes a level 1–12 path and a one-page PNG export.
 
+[Read the Fateforge guide](docs/original-app.md) for a walkthrough of a Wizard 10 / Fighter 2 roll, including its starting scores, level choices and challenge.
+
 > **Silent Palm of Falling Oaks**<br>
 > Way of the Open Hand · Monk 12<br>
 > Find the tallest foe in reach. Try to knock them flat with Flurry of Blows and leave the next strike to a friend.
@@ -26,7 +28,7 @@ Open [localhost:5180](http://localhost:5180). Compose binds only to IPv4 loopbac
 
 ## Design and scope
 
-- The [original app review](docs/original-app.md) traces [jokaah’s generator](https://github.com/jokaah/bg3_random_build) through the live controls, CSV data, selection logic and theme matching. Fateforge uses an independent implementation and 140 original, optional challenges.
+- Inspired by [jokaah’s generator](https://github.com/jokaah/bg3_random_build), Fateforge pairs each build with one of 140 original, optional challenges. The [party generation guide](docs/original-app.md#how-fateforge-builds-a-party) explains the class weights, level splits and theme selection.
 - The [character rules](docs/rules.md) and [spell rules](docs/spells.md) document the Patch 8 data and link to sources. [BG3.wiki](https://bg3.wiki/) is a community reference. It is the project’s rules authority. The [character creation](https://bg3.wiki/wiki/Character_creation) page explains the 27-point budget, bonuses and backgrounds. We omit origin-specific backgrounds.
 - Coverage includes 11 races, 31 final ancestry choices, 12 classes and 57 directly selectable subclasses. [Oathbreaker](https://bg3.wiki/wiki/Oathbreaker) requires a story action. Select single class for [Explorer difficulty](https://bg3.wiki/wiki/Classes#Multiclassing). Multiclass builds use two to four distinct classes. Classes taken for fewer levels than their subclass threshold stay unlabelled at subclass level.
 - The generator samples a small set of level splits with a primary class of at least five levels. With the full pool, Any mix uses class-count weights of 32/46/18/4 percent. The default primary weights are 25/35/40 for martial, caster and hybrid. Hybrid here means Ranger or Paladin. The remaining classes favor shared starting abilities. A party prefers different primary classes when possible.
