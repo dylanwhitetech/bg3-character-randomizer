@@ -12,25 +12,25 @@ const identities = {
       'Frenzy',
       'Brawler',
       'Furniture-Flipping',
-      'Throw the nearest chair. If someone is sitting in it, that’s a package deal.',
+      'Start every tavern brawl by throwing the nearest stool. That’s why they keep so many by the bar.',
     ],
     Giant: [
       'Storm',
       'Berserker',
       'Ballistic',
-      'Build around a Force + Piercing damage identity. Try to make both damage types matter in most major fights.',
+      'Hurl a javelin at anyone who thinks the safe end of a fight is the far end.',
     ],
     Wildheart: [
       'Primal',
       'Howler',
       'Territorial',
-      'Growl at anyone who sits on your favorite rock. Pick a new favorite rock at every camp.',
+      'Pick the weakest member of your pack and maul the first fool who tries to single them out.',
     ],
     'Wild Magic': [
       'Chaos',
       'Brute',
       'Blameless',
-      'Whatever happens when you rage, point at the wizard and look horrified.',
+      'Rage in the thick of the enemy ranks so they get the first taste of whatever magic spills out.',
     ],
   },
   Bard: {
@@ -38,112 +38,112 @@ const identities = {
       'Velvet',
       'Siren',
       'Irresistible',
-      'Flirt your way out of trouble. Flirt your way back in if the conversation gets dull.',
+      'Charm your way past the guards, then go back for the one who didn’t fall for you.',
     ],
     'College of Lore': [
       'Ink',
       'Minstrel',
       'Heckling',
-      'Save your sharpest insults for anyone with an impressive title and a very silly hat.',
+      'Save your Cutting Words for the loudest braggart in the room, especially if they’re winning.',
     ],
     'College of Swords': [
       'Blade',
       'Dancer',
       'Showboating',
-      'Pick the flashiest flourish available. The audience paid good money to be robbed.',
+      'Save a flourish for the killing blow. Nobody pays to hear a ballad about a tidy little stab.',
     ],
     'College of Valour': [
       'Banner',
       'Skald',
       'Ghostwriting',
-      'Give your allies all the credit in public. Keep the publishing rights.',
+      'Inspire the least likely hero in the party. You’ve already written the ballad and it needs an ending.',
     ],
   },
   Cleric: {
     'Death Domain': [
       'Grave',
       'Reaper',
-      'Undertaking',
-      'Measure up the opposition for coffins before negotiations. Call it a free consultation.',
+      'Grim',
+      'Let your enemies feel the chill of the grave before you send them there with necrotic magic.',
     ],
     'Knowledge Domain': [
       'Rune',
       'Sage',
       'Pedantic',
-      'Correct every historical inaccuracy you hear, especially during death threats.',
+      'Read every last inscription in a ruin before you let anyone pull a lever.',
     ],
     'Life Domain': [
       'Mercy',
       'Healer',
       'Overprotective',
-      'Treat the smallest scratch as a medical emergency. Ask who let the patient hold a sword.',
+      'Heal your companions before they can insist it’s only a scratch.',
     ],
     'Light Domain': [
       'Dawn',
       'Beacon',
       'Blinding',
-      'Light every candle in the room. Your god has very strong opinions about mood lighting.',
+      'Drive darkness out of every crypt, even if it gives away your position.',
     ],
     'Nature Domain': [
       'Thorn',
       'Keeper',
-      'Weed-Worshipping',
-      'Preach to the weeds. They’re the only congregation that keeps growing.',
+      'Thorny',
+      'Defend a sacred grove as fiercely as any other cleric would defend a temple.',
     ],
     'Tempest Domain': [
       'Thunder',
       'Herald',
-      'Weatherproof',
-      'Stand out in the rain with your arms spread. Thunder is just applause from upstairs.',
+      'Thunderous',
+      'Answer threats with thunder. It’s the one sermon everyone in a tavern can hear.',
     ],
-    'Trickery Domain': ['Veil', 'Prophet', 'Counterfeit', 'Pass off every successful lie as a minor miracle.'],
-    'War Domain': ['Siege', 'Chaplain', 'Warmongering', 'Give peace a chance. About six seconds seems fair.'],
+    'Trickery Domain': ['Veil', 'Prophet', 'Counterfeit', 'Pass off every successful deception as a small miracle from your god.'],
+    'War Domain': ['Siege', 'Chaplain', 'Warmongering', 'Spend your War Priest charges freely. One good hit deserves another.'],
   },
   Druid: {
     'Circle of the Land': [
       'Grove',
       'Warden',
       'Homesick',
-      'Choose the terrain that reminds you most of home. Complain that the dirt here tastes wrong.',
+      'Fight on familiar ground whenever you can. A patch of tangled roots is worth a dozen hired swords.',
     ],
     'Circle of the Moon': [
       'Moon',
       'Shifter',
       'Housebroken',
-      'Turn into an animal whenever the conversation turns to who broke the furniture.',
+      'Take the shape of a beast whenever the party needs a shield with teeth.',
     ],
-    'Circle of the Spores': ['Spore', 'Shepherd', 'Mouldy', 'Keep the rotten food. Those are your children.'],
+    'Circle of the Spores': ['Spore', 'Shepherd', 'Mouldy', 'Get close enough for your spores to do their work. A little rot goes a long way.'],
     'Circle of the Stars': [
       'Star',
       'Seer',
-      'Astrological',
-      'Blame every missed attack on the position of the stars. Indoors counts.',
+      'Starstruck',
+      'Take on your Starry Form before a hard fight. Give your enemies a good look at their fate.',
     ],
   },
   Fighter: {
     'Arcane Archer': [
       'Rune',
       'Archer',
-      'Pen-Pal',
-      'Think of every arrow as a strongly worded letter. Send a follow-up if necessary.',
+      'Unerring',
+      'Save an Arcane Shot for the enemy archer who thinks they’re the better shot.',
     ],
     'Battle Master': [
       'Iron',
       'Marshal',
       'Bossy',
-      'Give tactical advice to everyone in sight, including the enemy. They clearly need it.',
+      'Spend your superiority dice making the enemy fight on your terms.',
     ],
     Champion: [
       'Arena',
       'Gladiator',
       'Competitive',
-      'Turn every argument into a contest of strength. Insist that opening jars counts.',
+      'Pick out the enemy champion and see which of you lands the first critical hit.',
     ],
     'Eldritch Knight': [
       'Arcane',
       'Knight',
       'Possessive',
-      'Bind your favorite weapon and give it a name. Introduce it before introducing yourself.',
+      'Throw your bound weapon at anyone who asks you to surrender it.',
     ],
   },
   Monk: {
@@ -151,25 +151,25 @@ const identities = {
       'Ale',
       'Boxer',
       'Punch-Drunk',
-      'Order a round before a fight. If the fight goes well, order one for the floor too.',
+      'Keep a bottle of ale handy for the moment your ki starts running low.',
     ],
     'Way of the Four Elements': [
       'Ember',
       'Fist',
       'Indecisive',
-      'Change your favorite element whenever someone starts to dress for the weather.',
+      'Try a different elemental discipline whenever an enemy survives your favorite one.',
     ],
     'Way of the Open Hand': [
       'Lotus',
       'Fist',
       'Slap-Happy',
-      'Settle disputes with an open palm. You’re always willing to give the other cheek a turn.',
+      'Use Flurry of Blows to knock bullies flat. It’s a lesson in humility.',
     ],
     'Way of Shadow': [
       'Shadow',
       'Walker',
       'Bashful',
-      'Put out the lights before doing anything impressive. Compliments make you nervous.',
+      'Snuff out the lights before you strike. You do your best work without an audience.',
     ],
   },
   Paladin: {
@@ -177,7 +177,7 @@ const identities = {
       'Verdant',
       'Knight',
       'Tree-Hugging',
-      'Protect all living things. Start with the tree and work your way down to the lumberjack.',
+      'Protect anyone who tends the wilds, even if you have to put yourself between a druid and an axe.',
     ],
     'Oath of Devotion': [
       'Radiance',
@@ -189,13 +189,13 @@ const identities = {
       'Wrath',
       'Avenger',
       'Petty',
-      'Keep a list of those who wronged you. The merchant who rounded up is still on it.',
+      'Hunt down the first villain who gets away from you. The second can wait their turn.',
     ],
     'Oath of the Crown': [
       'Crown',
       'Sentinel',
-      'Bureaucratic',
-      'Ask to see the villain’s permit. There’s no way this lair is up to code.',
+      'Lawful',
+      'Defend the law even when the culprit is the rogue who just saved your life.',
     ],
   },
   Ranger: {
@@ -203,25 +203,25 @@ const identities = {
       'Pack',
       'Warden',
       'Outranked',
-      'Consult your beast companion before any major decision. A sneeze means veto.',
+      'Let your beast companion pick the first target. You’re only here to back them up.',
     ],
     'Gloom Stalker': [
       'Dusk',
       'Hunter',
       'Antisocial',
-      'Make the first move from the darkest corner. Return there if anyone tries small talk.',
+      'Ambush enemies from the shadows and try to finish the fight before anyone sees your face.',
     ],
     Hunter: [
       'Trail',
       'Hunter',
       'Trophy-Hungry',
-      'Keep a souvenir from every worthy opponent. A suspiciously nice spoon will do.',
+      'Keep a trophy from every monster you hunt. The bigger the beast, the less convincing the story sounds without one.',
     ],
     Swarmkeeper: [
       'Hive',
       'Keeper',
       'Crowded',
-      'Refer to yourself as “we.” Allow a moment for the swarm to reach a majority vote.',
+      'Send your swarm after anyone who challenges you to single combat.',
     ],
   },
   Rogue: {
@@ -229,20 +229,20 @@ const identities = {
       'Phantom',
       'Trickster',
       'Hands-Off',
-      'Let Mage Hand handle the dirty work. Keep both of your own hands conspicuously clean.',
+      'Send Mage Hand to touch anything in a dungeon that looks expensive, cursed or both.',
     ],
     Assassin: [
       'Night',
       'Blade',
       'Punctual',
-      'Arrive at every ambush early. It’s rude to keep a victim waiting.',
+      'Get into position before the fight starts. A good assassin never keeps a victim waiting.',
     ],
-    Swashbuckler: ['Salt', 'Corsair', 'Seasick', 'Talk like a pirate. Take the bridge whenever possible.'],
+    Swashbuckler: ['Salt', 'Corsair', 'Seasick', 'Fight like a pirate and travel by land whenever possible.'],
     Thief: [
       'Silk',
       'Cutpurse',
       'Kleptomaniac',
-      'Steal one utterly useless thing just to prove you could. Now find a buyer for that bucket.',
+      'Steal one thing from every locked room, even if all you find is the key.',
     ],
   },
   Sorcerer: {
@@ -250,25 +250,25 @@ const identities = {
       'Scale',
       'Scion',
       'Hoarding',
-      'Sleep on a pile of treasure. Four coins and a shiny button are a perfectly respectable start.',
+      'Keep a share of every treasure you find. A dragon’s hoard has to start somewhere.',
     ],
     'Shadow Magic': [
       'Umbral',
       'Mystic',
       'Nocturnal',
-      'Treat daylight as a personal insult and every cellar as a welcome change of scenery.',
+      'Pick fights in the dark. Let your enemies waste a hand on a torch.',
     ],
     'Storm Sorcery': [
       'Gale',
       'Caller',
       'Airborne',
-      'Fly past the stairs at every opportunity. Stairs are a tax on people without magic.',
+      'Fly to high ground after casting a spell. Stairs are for wizards.',
     ],
     'Wild Magic': [
       'Flux',
       'Weaver',
-      'Uninsured',
-      'Cast first. Figure out which member of the party needs an apology afterward.',
+      'Unpredictable',
+      'Cast your riskiest spells in the middle of the enemy ranks so they can share the surprise.',
     ],
   },
   Warlock: {
@@ -276,46 +276,46 @@ const identities = {
       'Briar',
       'Envoy',
       'Literal',
-      'Follow the exact wording of every promise. The spirit of the agreement can hire its own lawyer.',
+      'Keep every promise to the letter. What the other party thought you meant is their problem.',
     ],
     'The Fiend': [
       'Hellfire',
       'Binder',
       'Commissioned',
-      'Ask what each soul is worth before you start negotiating. You’re on commission.',
+      'Finish off wounded foes yourself. Your patron rewards the killing blow.',
     ],
     'The Great Old One': [
       'Void',
       'Whisperer',
       'Distracted',
-      'Pause in the middle of conversations to let the voice behind the stars finish its thought.',
+      'Pause before answering a question to let the voice from beyond the stars finish speaking.',
     ],
     'The Hexblade': [
       'Hex',
       'Duelist',
       'Jealous',
-      'Consult your weapon before equipping another one. It takes these things personally.',
+      'Stay faithful to your hexed weapon, no matter how sweetly the next enchanted blade whispers.',
     ],
   },
   Wizard: {
-    'Abjuration School': ['Ward', 'Keeper', 'Paranoid', 'Check the door for traps. Check the trap for doors.'],
+    'Abjuration School': ['Ward', 'Keeper', 'Paranoid', 'Build up your Arcane Ward before you go looking for trouble.'],
     Bladesinging: [
       'Grimoire',
       'Arcanist',
       'Off-Key',
-      'Sing through every sword fight. Anyone trying to silence you goes first.',
+      'Start a Bladesong when steel is drawn. Anyone who complains about the singing goes first.',
     ],
     'Conjuration School': [
       'Portal',
       'Mage',
       'Rainmaking',
-      'Bring your own rain to the fight. Nobody ever suspects the puddle.',
+      'Conjure rain over your enemies before an ally calls down lightning.',
     ],
     'Divination School': [
       'Fate',
       'Seer',
       'Smug',
-      'Say you saw it coming, especially when you’re the one lying face down in the mud.',
+      'Save a bad Portent die for the enemy who seems most certain of victory.',
     ],
     'Enchantment School': [
       'Mind',
@@ -327,25 +327,25 @@ const identities = {
       'Blast',
       'Mage',
       'Explosive',
-      'Estimate the blast radius by eye. Round up whenever the furniture looks expensive.',
+      'Use Sculpt Spells to blast the enemies crowding your allies. Try to warn your friends first.',
     ],
     'Illusion School': [
       'Mirror',
       'Mage',
       'Imaginary',
-      'Introduce your imaginary friend to everyone. Use Minor Illusion if they want a closer look.',
+      'Use Minor Illusion to lure curious guards away from the very thing they’re paid to watch.',
     ],
     'Necromancy School': [
       'Bone',
       'Caller',
       'Recycling',
-      'Look at a battlefield and see a promising recruitment fair.',
+      'Leave the dead where they lie until you learn to raise them. Then put them back to work.',
     ],
     'Transmutation School': [
       'Quicksilver',
       'Alchemist',
       'Experimental',
-      'Offer the first potion to a volunteer. If they ask what it does, explain that’s why you need a volunteer.',
+      'Brew your own potions and test the first batch on yourself. Volunteers are getting scarce.',
     ],
   },
 }
@@ -353,135 +353,129 @@ const identities = {
 // Class quirks can come from a secondary class. The third value is a minimum class level.
 const habits = {
   Barbarian: [
-    ['Doorbreaker', 'Try your shoulder before you try the handle.'],
-    ['Reckless', 'Treat the words “I dare you” as a legally binding contract.', 2],
+    ['Doorbreaker', 'Give the rogue one try at the lock before you take an axe to the door.'],
+    ['Reckless', 'Use Reckless Attack whenever you can. If they’re close enough to hit you, they’re close enough to regret it.', 2],
   ],
   Bard: [
-    ['Melodramatic', 'Play a funeral dirge whenever someone drops dinner.'],
-    ['Busking', 'Play for spare change in the least appropriate places you can find.'],
-    ['Vain', 'Choose gear by how good it looks under stage lighting.'],
+    ['Melodramatic', 'Give your most stirring Bardic Inspiration to whoever just missed an easy shot.'],
+    ['Busking', 'Play for tips outside every inn until you can afford a round for the party.'],
+    ['Vain', 'Wear your finest clothes into battle. You never know who might tell the story.'],
   ],
   Cleric: [
-    ['Evangelical', 'Work your deity into every conversation, including price negotiations.'],
-    ['Tithing', 'Put a little gold aside for your god. Nobody needs to know which pocket the temple is in.'],
-    ['Exorcising', 'Turn Undead at the first sign of a skeleton. Apologize to any living witnesses.', 2],
+    ['Evangelical', 'Offer a prayer to your god before every difficult choice, especially at the dice table.'],
+    ['Tithing', 'Set aside a tenth of your loot for the temple. Your god doesn’t need to know where you got it.'],
+    ['Exorcising', 'Use Turn Undead at the first opportunity. The dead have had their turn.', 2],
   ],
   Druid: [
-    ['Feral', 'Use Wild Shape to get out of social obligations.', 2],
-    ['Organic', 'Trust a mushroom you just met more than a potion with a label.'],
-    ['Animal-Loving', 'Ask the animals for their side of the story before trusting the locals.'],
+    ['Feral', 'Use Wild Shape to scout ahead. Nobody asks a cat what it’s doing in a locked room.', 2],
+    ['Herbalist', 'Gather herbs wherever you travel and brew your own healing potions when you can.'],
+    ['Animal-Loving', 'Cast Speak with Animals before you question the locals. The stable horse saw everything.'],
   ],
   Fighter: [
-    ['Spiteful', 'Save Action Surge for the first person rude enough to make you miss.', 2],
-    ['Overequipped', 'Bring a spare weapon for your spare weapon.'],
-    ['Chivalrous', 'Challenge the biggest enemy to a duel. Hope the little ones respect the arrangement.'],
+    ['Spiteful', 'Save Action Surge for the first enemy who makes you miss.', 2],
+    ['Overequipped', 'Carry a spare weapon in case you’re disarmed, and another in case they’re good at it.'],
+    ['Chivalrous', 'Challenge the biggest enemy to a duel and hope the little ones respect the arrangement.'],
   ],
   Monk: [
-    ['Fisticuff', 'Bring your fists to a sword fight. Bring them to a magic fight too.'],
-    ['Zen', 'Meditate on every insult until you find the perfect comeback, usually two camps later.'],
-    ['Barefoot', 'Trust your feet more than any pair of enchanted boots. Avoid the broken glass.'],
+    ['Fisticuff', 'Leave every weapon you find to your companions. You brought two fists for a reason.'],
+    ['Zen', 'Let your enemy throw the first punch. Your vow of patience ends there.'],
+    ['Barefoot', 'Go barefoot. You didn’t spend years toughening your soles just to wrap them in leather.'],
   ],
   Paladin: [
-    ['Self-Righteous', 'Announce your verdict before anyone has time to explain what happened.'],
-    ['Smiting', 'Save a Divine Smite for anyone who interrupts your speech.', 2],
-    ['Oathbound', 'Quote your oath whenever someone asks why you can’t just pick the lock.'],
+    ['Self-Righteous', 'Give every bandit one chance to repent before you draw your sword.'],
+    ['Smiting', 'Save a Divine Smite for the first enemy who strikes a fallen friend.', 2],
+    ['Oathbound', 'Turn down any reward that would tempt you to break your oath, even if it glows.'],
   ],
   Ranger: [
-    ['Lost', 'Volunteer to lead the way. Pick whichever path looks least familiar.'],
-    ['Camping', 'Judge every scenic vista by the number of bedrolls you could fit on it.'],
-    ['Tracking', 'Follow suspicious footprints. Stop if you catch up with yourself.'],
+    ['Lost', 'Insist on scouting ahead, then quietly check the map before the party catches up.'],
+    ['Survivalist', 'Forage for supper on the road. Paying an innkeeper for a handful of berries would ruin your reputation.'],
+    ['Tracking', 'Hunt down fleeing enemies before you stop to loot the ones who stayed.'],
   ],
   Rogue: [
-    ['Pickpocketing', 'Treat every handshake as a business opportunity.'],
-    ['Sneaky', 'Sneak into meetings you were invited to. The front door feels like a trap.'],
-    ['Borrowing', 'Borrow anything shiny. The return date is a matter of considerable debate.'],
+    ['Pickpocketing', 'Pick the guard’s pocket before you slip past. A key weighs less than a battering ram.'],
+    ['Sneaky', 'Scout every new room from hiding before you wave the rest of the party in.'],
+    ['Borrowing', 'Borrow a coin from every merchant who refuses to give you a discount.'],
   ],
   Sorcerer: [
-    ['Showy', 'Use magic for the smallest inconveniences. That candle is nearly an arm’s length away.'],
-    ['Gifted', 'Remind every wizard that you slept through your entire magical education.'],
+    ['Showy', 'Use magic to solve problems a perfectly ordinary servant could handle.'],
+    ['Gifted', 'Cast a spell in front of every wizard you meet and ask how long it took them to learn it.'],
     ['Extravagant', 'Spend your sorcery points like somebody else is paying for them.', 2],
   ],
   Warlock: [
-    ['Contractual', 'Read the fine print on everything. Once was enough.'],
-    ['Blasting', 'Consider Eldritch Blast a perfectly reasonable answer to a locked door.'],
-    ['Moonlighting', 'Take every job that might get you out of your current contract.'],
+    ['Contractual', 'Read every contract you find. You’ve already learned what a signature can cost.'],
+    ['Blasting', 'Give every stubborn door a chance to open before you try Eldritch Blast.'],
+    ['Moonlighting', 'Accept any job that pays in gold. Your patron has a habit of paying in favors.'],
   ],
   Wizard: [
-    ['Bookish', 'Loot the bookshelves first. Gold is heavy and rarely has a plot.'],
-    ['Plagiarizing', 'Copy every spell you can afford. Call it independent research.'],
-    ['Academic', 'Explain the theory behind every spell. Keep explaining while everyone runs for cover.'],
+    ['Bookish', 'Search the bookshelves before you open the treasure chest. Gold can’t teach you a spell.'],
+    ['Plagiarizing', 'Spend your gold copying spells from scrolls before you buy a single piece of gear.'],
+    ['Academic', 'Keep a spell scroll in reserve for the moment you run out of spell slots.'],
   ],
 }
 
 const ancestry = {
-  Dragonborn: ['Draconic', 'Claim a distant family connection to every dragon you hear about.'],
-  Drow: ['Sunburnt', 'Complain about the sun. Complain even louder when someone hands you a torch.'],
-  Dwarf: ['Stonewise', 'Inspect the masonry in every dungeon. Ask who signed off on those arches.'],
-  Elf: ['Ancient', 'Describe anything less than a century old as a passing fad.'],
+  Dragonborn: ['Draconic', 'Offer to negotiate with every dragon you meet on the strength of a very distant family resemblance.'],
+  Drow: ['Sunburnt', 'Stick to the shadows above ground. You miss the cool dark of the Underdark.'],
+  Dwarf: ['Stonewise', 'Search every suspicious stretch of stonework for a hidden door. You know a false wall when you see one.'],
+  Elf: ['Ancient', 'Keep putting off your personal errands until a shorter-lived companion insists on coming along.'],
   Githyanki: [
     'Astral',
-    'Collect ordinary objects as exotic souvenirs of the Material Plane. Start with a fork.',
+    'Collect the strangest things you find on the Material Plane to take back to your crèche.',
   ],
-  Gnome: ['Tinkering', 'Push the button before anyone finishes reading the warning.'],
-  'Half-Elf': ['Diplomatic', 'Offer to mediate every dispute. Accidentally start a third side.'],
-  'Half-Orc': ['Gentle', 'Use your best manners while looking absolutely terrifying.'],
+  Gnome: ['Tinkering', 'Pull every lever you find. How else are you supposed to learn what the contraption does?'],
+  'Half-Elf': ['Diplomatic', 'Try to broker a truce whenever two factions are at each other’s throats.'],
+  'Half-Orc': ['Gentle', 'Offer peace first. You’re tired of people drawing swords the moment they see your tusks.'],
   Halfling: [
     'Hungry',
-    'Ask about lunch before agreeing to save anyone. Ask about second lunch before naming a price.',
+    'Pack enough for a second breakfast, even if someone else has to carry the loot.',
   ],
-  Human: ['Short-Lived', 'Tell the elves to hurry up. Some of us have a schedule.'],
-  Tiefling: ['Horned', 'Choose hats by how difficult they look to put on.'],
+  Human: ['Short-Lived', 'Take the quickest route through a dungeon. The elves may have centuries to spare, but you don’t.'],
+  Tiefling: ['Horned', 'Leave the helmets to your companions. Finding one that fits over both horns isn’t worth the trouble.'],
 }
 
 const open = [
-  ['Nudist', 'Refuse to wear armor or clothes - it only slows you down!'],
-  ['Heroic', 'Save as many people as the game reasonably allows, even when it is inconvenient.'],
-  ['Lonewolf', 'Minimize companion recruitment and handle things yourself. Do not put anyone else in danger.'],
-  ['Raiding', 'Side against the Grove or otherwise take the crueler Act 1 route.'],
-  ['Greedy', 'Ask for payment up front. Ask again afterward in case they forgot.'],
-  ['Merciful', 'Knock your enemies out when you can. Let them wake up with a story and no boots.'],
-  ['Romantic', 'Fall hopelessly in love with the first person who is even slightly nice to you.'],
-  ['Frugal', 'Hoard your best potions for a real emergency. Being on fire is still up for debate.'],
-  ['Wormy', 'Trust the tadpole. It’s the only member of the party who really knows what you’re thinking.'],
-  ['Stubborn', 'Stick with the first bad decision. Changing your mind would make it a mistake.'],
-  ['Loud', 'Announce every ambush. It’s only sporting.'],
-  ['Chaotic', 'Choose the dialogue option you’d least like to explain to your companions.'],
-  ['Cowardly', 'Send the bravest person in first. Volunteer to guard the exit.'],
-  ['Superstitious', 'Carry one lucky spoon. Blame every bad roll on the wrong spoon.'],
-  ['Nosy', 'Read every letter you find, especially the ones marked private.'],
-  ['Barrelmancer', 'Collect explosive barrels. Interior decorating is all about placement.'],
-  ['Cheesemonger', 'Spend your first fortune on cheese. Smell is a perfectly good way to value an investment.'],
-  ['Torchbearer', 'Bring a torch to every argument. Make a very bright point.'],
-  ['Pyromaniacal', 'Set something on fire whenever negotiations stall. Preferably something insured.'],
-  ['Frostbitten', 'Favor ice arrows, cold spells and slippery floors. Pretend every fall was intentional.'],
-  ['Voltaic', 'Carry water and a source of lightning. Introduce them to your enemies in that order.'],
-  ['Corrosive', 'Collect acid vials and arrows. Treat armor as a temporary inconvenience.'],
-  ['Venomous', 'Put poison on anything sharp. Keep the cutlery in a separate bag.'],
-  ['Throwing', 'Throw whatever’s handy. When all else fails, throw the bag you keep it in.'],
-  ['Improvised', 'Give ordinary household objects a second career as weapons.'],
-  ['Bonking', 'Pick a blunt weapon and let the sound it makes inform your next decision.'],
-  ['Shoving', 'Look for the nearest ledge before you look at the enemy.'],
-  ['Fashionable', 'Dress for the occasion. Change outfits when a fight turns into a date.'],
-  ['Hatless', 'Refuse to cover your hair. You paid good money for that haircut.'],
-  ['Sentimental', 'Keep the first weapon you find. Introduce it to every upgrade before making a decision.'],
-  ['Collector', 'Take one trophy from each boss. Prioritize embarrassing personal belongings.'],
-  ['Suspicious', 'Assume every chest is a mimic and every innocent sheep is a wizard.'],
+  ['Nudist', 'Go into battle wearing nothing but a grin. Armor just slows you down.'],
+  ['Heroic', 'Drop whatever you’re doing to rescue someone in danger, even if you’re halfway through robbing them.'],
+  ['Lonewolf', 'Travel alone whenever you can. If anyone is going to die for your mistakes, it should be you.'],
+  ['Raiding', 'Join the goblins in their raid on the Emerald Grove and claim your share of the spoils.'],
+  ['Greedy', 'Ask for payment up front, then ask again afterward in case they’ve forgotten.'],
+  ['Merciful', 'Spare anyone who surrenders and knock out the stubborn ones when you can.'],
+  ['Romantic', 'Win your sweetheart’s approval even when the rest of the party thinks you’ve lost your mind.'],
+  ['Frugal', 'Equip yourself with whatever you can scavenge. Let the bandits pay for the good steel.'],
+  ['Wormy', 'Embrace every illithid power you can get. The tadpole might as well earn its keep.'],
+  ['Stubborn', 'Stick with your first decision, especially when a wiser companion tells you to reconsider.'],
+  ['Loud', 'March through the front gate with your weapon drawn. Leave the sneaking to cowards.'],
+  ['Chaotic', 'Pick the reply you’d least like to explain to your companions afterward.'],
+  ['Cowardly', 'Let someone else lead the charge while you bravely guard the way out.'],
+  ['Superstitious', 'Carry one lucky coin and never spend it, even if it’s the last gold you have.'],
+  ['Nosy', 'Read every sealed letter before you deliver it. You ought to know what you’re risking your neck for.'],
+  ['Barrelmancer', 'Save smokepowder barrels for fights you’d rather win with a single spark.'],
+  ['Cheesemonger', 'Buy every wheel of cheese you can carry. A decent supper is worth more than a spare shield.'],
+  ['Torchbearer', 'Carry a lit torch into every dark passage, even when the rogue begs you to put it out.'],
+  ['Pyromaniacal', 'Keep a flask of alchemist’s fire handy for any argument that needs a little heat.'],
+  ['Frostbitten', 'Stock up on ice arrows or frost scrolls. A charging ogre is much less frightening on its back.'],
+  ['Voltaic', 'Save a bottle of water and a lightning scroll for the next bandit who asks for a drink.'],
+  ['Corrosive', 'Save your acid vials for the knight who spent a fortune on shining armor.'],
+  ['Venomous', 'Coat your blades and arrows in poison. Fair fights are for people with better armor.'],
+  ['Throwing', 'Throw the first thing you can lay your hands on. With luck, it’ll be a weapon.'],
+  ['Improvised', 'Start a brawl with whatever’s within reach, even if the innkeeper charges you for the furniture.'],
+  ['Bonking', 'Favor hammers and clubs. A dented helmet makes a much better warning than a drawn sword.'],
+  ['Shoving', 'Fight near a ledge whenever you can. Let gravity finish what you started.'],
+  ['Fashionable', 'Choose your armor by how well it matches your cloak, even if it costs you a little protection.'],
+  ['Hatless', 'Refuse to wear a helmet. You’d like the bards to remember your face.'],
+  ['Sentimental', 'Keep your first weapon long after you’ve outgrown it. It kept you alive when you could barely swing it.'],
+  ['Collector', 'Take a trophy from every villain you defeat and keep the collection at camp.'],
+  ['Suspicious', 'Test every treasure chest with the tip of a weapon. You only need to meet one mimic.'],
   [
     'Forgetful',
-    'Walk into every room like you own the place. Wait for someone to remind you why you’re there.',
+    'Mark the entrance to every ruin on your map. You’ve been known to loot the same tomb twice.',
   ],
-  ['Polite', 'Apologize every time you land a critical hit. You meant to hit them a normal amount.'],
-  ['Sleepy', 'Call for a long rest as soon as the road starts going uphill.'],
-  ['Vengeful', 'Hunt down whoever hurt your favorite companion. The list includes that one ladder.'],
-  ['Pacifist', 'Talk your way out of every fight you can. Run very convincingly from the rest.'],
+  ['Polite', 'Apologize after every critical hit. You only meant to wound them.'],
+  ['Sleepy', 'Call for a long rest at the first sign of trouble. You fight better after a good night’s sleep.'],
+  ['Vengeful', 'Make a point of finishing off the enemy who downed your closest companion.'],
+  ['Pacifist', 'Talk your way out of every fight you can and run from the rest.'],
   ...adventure,
   ...roleplay,
-  // Common actions, including attacks with suitable equipment, are available across classes.
-  ...combat.throwing,
-  ...combat.melee,
-  ...combat.ranged,
-  ...combat.unarmed,
-  ...combat.stealth,
 ]
 
 const heritage = new Map(
@@ -512,15 +506,33 @@ const spellTags = {
   ],
 }
 
-function capabilities(classes, known) {
+// Use actual spell picks for elements and class training for combat habits.
+// An ancestry cantrip alone doesn't make a character a spell duelist.
+function capabilities(classes, known, styles, feats) {
   const tags = new Set()
-  if (known.size) tags.add('magic')
+  if (styles.has('Archery') || feats.has('Sharpshooter')) tags.add('ranged')
+  if (styles.has('Two-Weapon Fighting') || styles.has('Duelling') || styles.has('Great Weapon Fighting')) {
+    tags.add('melee')
+  }
   for (const [tag, spells] of Object.entries(spellTags)) {
     if (spells.some((spell) => known.has(spell))) tags.add(tag)
   }
   for (const { name, levels, subclass } of classes) {
+    if (name === 'Barbarian' || subclass === 'Eldritch Knight') tags.add('throwing')
+    if (['Barbarian', 'Paladin'].includes(name) ||
+        (['Fighter', 'Ranger'].includes(name) && !styles.has('Archery') && subclass !== 'Arcane Archer') ||
+        ['Bladesinging', 'The Hexblade', 'College of Swords', 'College of Valour', 'Swashbuckler'].includes(subclass)) {
+      tags.add('melee')
+    }
+    if (subclass === 'Arcane Archer') tags.add('ranged')
+    if (name === 'Monk') tags.add('unarmed')
+    if (name === 'Rogue' || ['Way of Shadow', 'Gloom Stalker'].includes(subclass)) tags.add('stealth')
     if (name === 'Bard') tags.add('performance')
-    if (name === 'Paladin' && levels >= 2) tags.add('magic')
+    if (['Bard', 'Cleric', 'Druid', 'Sorcerer', 'Warlock', 'Wizard'].includes(name) ||
+        (['Paladin', 'Ranger'].includes(name) && levels >= 2) ||
+        ['Eldritch Knight', 'Arcane Trickster'].includes(subclass)) {
+      tags.add('magic')
+    }
     // Lay on Hands or access to prepared healing, which the player picks in game.
     if (['Paladin', 'Cleric', 'Druid'].includes(name)) tags.add('healing')
     if (subclass === 'Beast Master') tags.add('summoning')
@@ -528,7 +540,7 @@ function capabilities(classes, known) {
   return tags
 }
 
-export function quirksFor(classes, race, known = new Set()) {
+export function quirksFor(classes, race, { known = new Set(), styles = new Set(), feats = new Set() } = {}) {
   const personal = []
   for (const { name, subclass, levels } of classes) {
     if (subclass) personal.push(identities[name][subclass].slice(2))
@@ -537,9 +549,9 @@ export function quirksFor(classes, race, known = new Set()) {
     }
   }
   if (heritage.has(race)) personal.push(heritage.get(race))
-  const shared = [...open]
-  for (const tag of capabilities(classes, known)) shared.push(...combat[tag])
-  return { personal, shared }
+  const matched = []
+  for (const tag of capabilities(classes, known, styles, feats)) matched.push(...combat[tag])
+  return { personal, matched, shared: open }
 }
 
 const pick = (list, random) => list[Math.floor(random() * list.length)]
@@ -557,8 +569,9 @@ export function titleFor(word, classes, random) {
   const fits = (s) => !parts.includes(s) && [...parts, s].join(' ').length <= 41
   const role = identities[main.name][main.subclass][1]
   parts.push(signature && fits(role) ? role : pick(titleWords[main.name].roles.filter(fits), random))
-  if (random() < 0.45) {
-    const groups = new Set(classes.map((c) => (martial.has(c.name) ? 'martial' : 'caster')))
+  // Avoid piling up job titles such as “Spy Scout” on ordinary rolls.
+  const groups = new Set(classes.map((c) => (martial.has(c.name) ? 'martial' : 'caster')))
+  if ((signature || groups.size > 1) && random() < 0.45) {
     const group = groups.size > 1 ? 'hybrid' : [...groups][0]
     const endings = suffixes[group].filter(fits)
     if (endings.length) parts.push(pick(endings, random))
@@ -566,10 +579,13 @@ export function titleFor(word, classes, random) {
   return parts.join(' ')
 }
 
-export function themeFor({ classes, race, known, random, usedDescriptions = new Set() }) {
-  const { personal, shared } = quirksFor(classes, race, known)
+export function themeFor({ classes, race, known, styles, feats, random, usedDescriptions = new Set() }) {
+  const { personal, matched, shared } = quirksFor(classes, race, { known, styles, feats })
   const fresh = ([, text]) => !usedDescriptions.has(text)
-  const favored = random() < 0.15 ? personal.filter(fresh) : []
-  const [word, description] = pick(favored.length ? favored : shared.filter(fresh), random)
+  const roll = random()
+  // Keep room for an unexpected personality on every build, including a solo roll.
+  const preferred = roll < 0.25 ? personal : roll < 0.65 ? matched : shared
+  const pool = preferred.filter(fresh)
+  const [word, description] = pick(pool.length ? pool : shared.filter(fresh), random)
   return { title: titleFor(word, classes, random), description }
 }

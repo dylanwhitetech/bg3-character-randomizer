@@ -45,7 +45,7 @@ This example uses seed **924**, one character, Single class, Barbarian and the r
 | 2. Choose a path | [generator.js](../src/generator.js) filters subclasses, chooses a supported split and assigns each class its own level count. | Barbarian 12, with Giant at Barbarian 3. |
 | 3. Create the character | The generator rolls ancestry and background, then assigns the 27-point starting array by ability priority. | High Elf, Sage. STR 16, DEX 14, CON 16, INT 10, WIS 10, CHA 8. |
 | 4. Fill levels | [rules.js](../src/rules.js) selects class features and feats. [spells.js](../src/spells.js) selects eligible spells. [features.js](../src/features.js) supplies automatic milestones for otherwise empty rows. | Minor Illusion from High Elf at 1, Sentinel at 4, Tough at 8 and Savage Attacker at 12. |
-| 5. Add flavor | [themes.js](../src/themes.js) checks the completed path, ancestry and known spells, selects a fresh quirk and adds [title words](../src/titleWords.js). | **Nudist Storm Berserker** · “Refuse to wear armor or clothes - it only slows you down!” The actual subclass is Giant. |
+| 5. Add flavor | [themes.js](../src/themes.js) checks the completed path, ancestry and known spells, selects a fresh quirk and adds [title words](../src/titleWords.js). | **Nudist Storm Berserker** · “Go into battle wearing nothing but a grin. Armor just slows you down.” The actual subclass is Giant. |
 | 6. Display and share | [sheet.js](../src/sheet.js) renders the data. Export uses a fixed-width copy of that sheet in the browser. | One 1,760-pixel-wide PNG, saved locally. |
 
 Reproduce that exact character in the project folder with Node 24.
@@ -72,7 +72,18 @@ flowchart LR
     checks --> result["Coverage totals or failing seed"]
 ```
 
-The [audit](../scripts/audit.js) compares selected wiki tables and option names against the local data, then validates 10,000 generated sheets by default. It reports differences for review and never edits the catalog. Only the live audit downloads wiki pages automatically. The checks are run on demand, outside the player’s roll.
+The [audit](../scripts/audit.js) compares selected wiki tables and option names against the local data, then validates 10,000 generated sheets by default. It reports differences for review and never edits the catalog.
+
+### When does Fateforge contact BG3.wiki?
+
+| Action | Wiki access |
+| --- | --- |
+| Start Docker, open the app, roll, reroll, view history, read the guide or export a PNG | None. The browser uses the bundled catalog. |
+| Click a wiki link in a sheet or guide | The destination opens in a separate tab. |
+| Run `npm test` or `npm run simulate` | None. Both use checked-in data. |
+| Run `npm run audit:wiki` | A complete check currently covers 43 distinct pages. The class and spell checks overlap. The [fetcher](../scripts/wiki.js) reuses each page in memory during that run, spaces requests at least half a second apart and allows up to three attempts per page. The number of simulated sheets has no effect on wiki traffic. |
+
+There is no scheduled refresh in the app. Run the audit when updating rules or reviewing a game patch, inspect any differences and commit reviewed catalog changes. A wiki edit alone never changes a player's roll.
 
 [Unit tests](../tests) check individual rules. [Browser tests](../tests/browser.js) compare generated rows to the displayed sheets and exercise history, the guide and PNG downloads on desktop and mobile. These checks cover the encoded rules. Combat strength, equipment synergy and campaign outcomes still need playtesting.
 

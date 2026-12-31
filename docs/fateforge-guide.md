@@ -116,10 +116,12 @@ If a roll fails, check that you have enabled at least as many **different classe
 
 The first word of the title tells you which of the **500 quirks** you rolled. In **Persuasive Mind Weaver**, *Persuasive* supplies the line about talking your way into places. Each quirk has its own line. Party members always get different ones.
 
-The [theme generator](../src/themes.js) reads the finished build and makes two independent choices.
+The [theme generator](../src/themes.js) reads the finished build and makes two choices.
 
-1. **Pick a quirk.** There’s a 15% chance to draw from your class, unlocked subclass or ancestry. Otherwise you draw from the shared pool. Everyone has access to 327 quirks about [camp and travel](../src/quirks/adventure.js), [social situations](../src/quirks/roleplay.js) and [common actions](https://bg3.wiki/wiki/Actions#Lists_of_common_actions). Another 70 [combat and performance quirks](../src/quirks/combat.js) open up for matching abilities. For example, learning [Chromatic Orb](https://bg3.wiki/wiki/Chromatic_Orb) makes fire, cold and lightning jokes possible. Your character can get those abilities from a secondary class, too.
-2. **Finish the nickname.** Each class has [12 flavor words and 10 roles](../src/titleWords.js). Most rolls mix those words freely. About 15% use a subclass pairing like *Mind Weaver*. A second unlocked subclass can lend the first of those words. There’s a 45% chance to try adding a final word like *Spellblade* from 12 endings for the class mix. The generator skips repeats and keeps titles within 41 characters.
+1. **Pick a quirk.** The generator gives 25% of rolls a class, subclass or ancestry quirk. Another 40% draw from [combat and performance habits](../src/quirks/combat.js) that match the build’s training, fighting styles, feats or spells. The remaining 35% draw from 277 shared ideas about [adventuring](../src/quirks/adventure.js), [companions and choices](../src/quirks/roleplay.js). This shared pool also covers cases where a preferred pool has no unused lines.
+2. **Finish the nickname.** Each class has [12 flavor words and 10 roles](../src/titleWords.js). Most rolls mix those words freely. About 15% use a subclass pairing like *Mind Weaver*. A second unlocked subclass can lend the first of those words. Only subclass pairings and builds that mix martial and caster classes have a 45% chance to try a fourth word like *Spellblade*. Titles stay within 41 characters.
+
+For example, **Extravagant** tells you to spend your sorcery points like somebody else is paying for them. It only appears once you have at least two [Sorcerer](https://bg3.wiki/wiki/Sorcerer) levels. Learning [Chromatic Orb](https://bg3.wiki/wiki/Chromatic_Orb) opens up fire, cold and lightning quirks. Some lines suggest gear to look for or choices to make if the opportunity comes up. They can hint at campaign decisions.
 
 Any class can roll **Nudist**. In **Nudist Storm Berserker**, “Berserker” is part of the nickname. Giant can still be your actual Barbarian subclass. Play up the joke or ignore it. Your stats and level choices stay the same.
 

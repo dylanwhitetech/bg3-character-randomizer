@@ -16,7 +16,7 @@ test('the Giant in the architecture walkthrough rolls the original screenshot ti
   const [c] = rollParty(924, { size: 1, count: 1, primary: 'Barbarian' })
   assert.deepEqual(c.classes, [giant])
   assert.equal(c.title, 'Nudist Storm Berserker')
-  assert.equal(c.description, 'Refuse to wear armor or clothes - it only slows you down!')
+  assert.equal(c.description, 'Go into battle wearing nothing but a grin. Armor just slows you down.')
 })
 
 test('all 500 distinct prefix and line pairs appear in real rolls, with no repeated title words', () => {
@@ -37,11 +37,11 @@ test('all 500 distinct prefix and line pairs appear in real rolls, with no repea
 })
 
 test('Nudist and everyday antics are open to every subclass, ancestry quirks follow subraces', () => {
-  assert.equal(quirksFor([], '').shared.length, 327)
+  assert.equal(quirksFor([], '').shared.length, 277)
   for (const c of paths) {
     const { shared } = quirksFor([c], 'Human')
     assert(shared.some(([word]) => word === 'Nudist'))
-    assert(shared.includes(combat.throwing[0]))
+    assert(!shared.includes(combat.throwing[0]))
   }
   for (const { name, subraces } of races) {
     const { personal } = quirksFor([], name)
@@ -79,22 +79,44 @@ test('only unlocked abilities and subclasses supply personal quirks', () => {
   assert.doesNotMatch(fighter(2), /arrow/)
 })
 
-test('spell, class and companion capabilities unlock the right groups once across classes', () => {
-  function groups(path, ...spells) {
-    const { shared } = quirksFor(path, 'Human', new Set(spells))
-    assert.equal(new Set(shared.map(([word]) => word)).size, shared.length)
-    return Object.keys(combat).filter((tag) => shared.includes(combat[tag][0]))
-  }
-  const basic = groups([giant])
-  assert.deepEqual(basic.sort(), ['melee', 'ranged', 'stealth', 'throwing', 'unarmed'])
-  const extra = (...args) => groups(...args).filter((tag) => !basic.includes(tag)).sort()
-  assert.deepEqual(extra([giant], 'Fire Bolt'), ['fire', 'magic'])
-  assert.deepEqual(extra([giant], 'Bone Chill'), ['magic'])
-  assert.deepEqual(extra([giant], 'Chromatic Orb', 'Fireball'), ['cold', 'fire', 'lightning', 'magic'])
-  assert.deepEqual(extra([giant], 'Find Familiar'), ['magic', 'summoning'])
-  assert.deepEqual(extra([giant, { name: 'Paladin', levels: 1 }]), ['healing'])
-  assert.deepEqual(extra([giant, { name: 'Bard', levels: 1 }], 'Healing Word'), ['healing', 'magic', 'performance'])
-  assert(extra([paths.find((c) => c.subclass === 'Beast Master')]).includes('summoning'))
+function groups(path, { spells, styles, feats } = {}) {
+  const { matched } = quirksFor(path, 'Human', {
+    known: new Set(spells), styles: new Set(styles), feats: new Set(feats),
+  })
+  assert.equal(new Set(matched.map(([word]) => word)).size, matched.length)
+  return Object.keys(combat).filter((tag) => matched.includes(combat[tag][0])).sort()
+}
+
+test('combat prompts follow training, weapon choices and spells from the whole build', () => {
+  const path = (sub) => [paths.find((c) => c.subclass === sub)]
+  assert.deepEqual(groups([giant]), ['melee', 'throwing'])
+  assert.deepEqual(groups(path('Hunter'), { styles: ['Archery'] }), ['magic', 'ranged'])
+  assert.deepEqual(groups(path('Assassin')), ['stealth'])
+  assert.deepEqual(groups(path('Assassin'), { feats: ['Sharpshooter'] }), ['ranged', 'stealth'])
+  assert.deepEqual(groups(path('Way of the Open Hand')), ['unarmed'])
+  assert.deepEqual(groups([giant], { spells: ['Bone Chill'] }), ['melee', 'throwing'])
+  assert.deepEqual(groups(path('Bladesinging'), { spells: ['Fireball', 'Chromatic Orb'] }),
+    ['cold', 'fire', 'lightning', 'magic', 'melee'])
+  assert.deepEqual(groups([{ ...giant, levels: 11 }, { name: 'Paladin', levels: 1 }]),
+    ['healing', 'melee', 'throwing'])
+  assert.deepEqual(groups([{ name: 'Bard', levels: 1 }], { spells: ['Healing Word'] }),
+    ['healing', 'magic', 'performance'])
+  assert(groups(path('Beast Master')).includes('summoning'))
+  assert(groups(path('Thief'), { spells: ['Find Familiar'] }).includes('summoning'))
+})
+
+test('the reviewed party keeps the sorcery line and ties the other hooks to the builds', () => {
+  const [hunter, assassin, sorcerer, monk] = rollParty(3528698803)
+  assert.match(hunter.description, /your bow/)
+  assert.match(assassin.description, /sentry/)
+  assert.equal(sorcerer.title, 'Extravagant Ash Savant Spellblade')
+  assert.equal(sorcerer.description, 'Spend your sorcery points like somebody else is paying for them.')
+  assert.match(monk.description, /first punch/)
+  for (const c of [hunter, assassin, monk]) assert.equal(c.title.split(' ').length, 3)
+  const hasPoints = (levels) => quirksFor([{ name: 'Sorcerer', levels, subclass: 'Wild Magic' }])
+    .personal.some(([word]) => word === 'Extravagant')
+  assert(!hasPoints(1))
+  assert(hasPoints(2))
 })
 
 test('every class has 12 motifs and 10 roles, and each style has 12 optional endings', () => {
@@ -107,9 +129,9 @@ test('every class has 12 motifs and 10 roles, and each style has 12 optional end
 })
 
 test('a Human Giant exceeds the original 36,036 titles even before optional endings', () => {
-  const { personal, shared } = quirksFor([giant], 'Human')
+  const { personal, matched, shared } = quirksFor([giant], 'Human')
   const titles = new Set()
-  for (const [word] of [...personal, ...shared]) {
+  for (const [word] of [...personal, ...matched, ...shared]) {
     for (let m = 0; m < 12; m++) {
       for (let r = 0; r < 10; r++) {
         const title = titleFor(word, [giant], sequence(0, (m + 0.5) / 12, (r + 0.5) / 10, 0.99))
@@ -130,12 +152,12 @@ test('multiclass titles can borrow a motif while keeping the primary role and qu
   assert.equal(a.title, 'Ballistic Trail Berserker')
   assert.equal(b.title, 'Ballistic Storm Berserker')
   assert.equal(a.description, b.description)
-  assert.match(a.description, /Force \+ Piercing/)
+  assert.match(a.description, /javelin/)
 })
 
-test('a party of identical subclasses skips used descriptions in both pools', () => {
+test('a party of identical subclasses skips used descriptions in every pool', () => {
   for (const main of paths) {
-    for (const roll of [0, 0.99]) {
+    for (const roll of [0, 0.5, 0.99]) {
       const usedDescriptions = new Set()
       const titles = new Set()
       for (let i = 0; i < 4; i++) {
