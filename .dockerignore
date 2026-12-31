@@ -4,4 +4,6 @@
 !package-lock.json
 !src/
 !public/
+!docs/
+!vite.config.js
 !nginx.conf

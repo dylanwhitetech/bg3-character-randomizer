@@ -94,7 +94,7 @@ assert(Number.isSafeInteger(iterations) && iterations > 0 && Number.isSafeIntege
 const seen = {
   lineages: new Set(),
   subclasses: new Set(),
-  challenges: new Set(),
+  descriptions: new Set(),
   feats: new Set(),
   classes: new Set(),
 }
@@ -103,11 +103,11 @@ for (let i = 0; i < iterations; i++) {
   const options = { count: Number(fixedCount ?? i % 5) }
   try {
     const party = rollParty(seed, options)
-    assert.equal(new Set(party.map((c) => c.challenge)).size, party.length, 'Duplicate challenge')
+    assert.equal(new Set(party.map((c) => c.description)).size, party.length, 'Duplicate description')
     for (const c of party) {
       validate(c)
       seen.lineages.add(c.race)
-      seen.challenges.add(c.challenge)
+      seen.descriptions.add(c.description)
       for (const k of c.classes) {
         seen.classes.add(k.name)
         if (k.subclass) seen.subclasses.add(classKey(k.name, k.subclass))

@@ -1,7 +1,9 @@
 import './style.css'
 import { classes, races } from './rules.js'
 import { defaults, rollParty, rollCharacter, classKey } from './generator.js'
-import { icon, sheet, savePng, modes, wikiLink } from './sheet.js'
+import { icon, sheet, savePng, wikiLink } from './sheet.js'
+import guide from '../docs/fateforge-guide.md'
+import exampleUrl from '../docs/mind-weaver-of-the-reprisal.png'
 
 const $ = (id) => document.getElementById(id)
 const newSeed = () => crypto.getRandomValues(new Uint32Array(1))[0]
@@ -55,14 +57,6 @@ $('filters').innerHTML =
             : option(r.name, r.name),
         )
         .join(''),
-  ) +
-  select(
-    'mode',
-    'Challenge theme',
-    'theme',
-    Object.entries(modes)
-      .map(([k, v]) => option(k, v))
-      .join(''),
   )
 $('weights').innerHTML = ['Martial', 'Caster', 'Hybrid']
   .map((name, i) => `<label>${name}<input id="weight${i}" type="number" min="0" max="100" required></label>`)
@@ -77,7 +71,7 @@ function updateControls() {
 }
 function setForm(options) {
   $('settings').elements.size.value = options.size
-  for (const id of ['count', 'primary', 'race', 'mode']) $(id).value = options[id]
+  for (const id of ['count', 'primary', 'race']) $(id).value = options[id]
   options.weights.forEach((value, i) => ($('weight' + i).value = value))
   excluded = [...options.excluded]
   updateControls()
@@ -88,7 +82,6 @@ function getForm() {
     count: Number($('count').value),
     race: $('race').value,
     primary: $('primary').value,
-    mode: $('mode').value,
     weights: defaults.weights.map((_, i) => Number($('weight' + i).value)),
     excluded: [...excluded],
   }
@@ -174,10 +167,12 @@ $('export').onclick = async () => {
 }
 function modal(title, html) {
   $('modal').classList.toggle('wide', title === 'Party overview')
+  $('modal').classList.toggle('guide', title === 'Fateforge guide')
   $('modal-title').textContent = title
   $('content').innerHTML = html
-  $('modal').showModal()
+  if (!$('modal').open) $('modal').showModal()
   $('modal').scrollTop = 0
+  $('content').scrollTop = 0
 }
 $('close').onclick = () => $('modal').close()
 $('overview').onclick = () => {
@@ -188,7 +183,7 @@ $('overview').onclick = () => {
         const split = c.classes.map((k) => (k.subclass ?? k.name) + ' ' + k.levels).join(' / ')
         return `<button class="entry recap" data-index="${i}">
       <strong>${c.title}</strong>${c.race} · ${split}
-      <span>${c.challenge}</span></button>`
+      <span>${c.description}</span></button>`
       })
       .join(''),
   )
@@ -254,20 +249,60 @@ $('pool').onclick = () => {
     $('modal').close()
   }
 }
-$('help').onclick = () =>
+function showGuide() {
+  modal('Fateforge guide', guide)
+  const body = $('content')
+  body.querySelector('h1').remove()
+  for (const heading of body.querySelectorAll('h2, h3')) {
+    heading.id = heading.textContent
+      .toLowerCase()
+      .replace(/[^a-z0-9 ]/g, '')
+      .replaceAll(' ', '-')
+    heading.tabIndex = -1
+  }
+  const repo = 'https://github.com/dylanwhitetech/bg3-character-randomizer/blob/main/docs/'
+  for (const link of body.querySelectorAll('a')) {
+    const href = link.getAttribute('href')
+    if (href.startsWith('#')) {
+      link.onclick = (event) => {
+        event.preventDefault()
+        const heading = $(href.slice(1))
+        heading.focus({ preventScroll: true })
+        heading.scrollIntoView({ block: 'start' })
+      }
+      continue
+    }
+    if (href.endsWith('.png')) link.href = exampleUrl
+    else if (href === 'http://localhost:5180') link.href = location.origin
+    else link.href = new URL(href, repo).href
+    link.target = '_blank'
+    link.rel = 'noreferrer'
+  }
+  $('back').focus()
+}
+
+function showHelp() {
   modal(
     'How it works',
     `
+  <button id="read-guide" class="outline">${icon('help')} Read the full Fateforge guide</button>
   <h3>Roll your party</h3>
-  <p>Roll to apply your settings to every new sheet. Use the group icon to compare everyone’s challenges or select a class tab for a full sheet. The circular arrows reroll just that member with the party’s original settings. Export PNG saves the selected sheet.</p>
+  <p>Roll to apply your settings to every new sheet. Use the group icon to compare your characters or select a class tab for a full sheet. The circular arrows reroll just that member with the party’s original settings. Export PNG saves the selected sheet.</p>
   <h3>Follow the build</h3>
   <p>Start a custom character. Each starting score already includes the bonus shown. Follow the numbered rows in order. The number beside a class is its own level. Multiclassing requires a difficulty other than Explorer. Extra Attack from multiple martial classes doesn’t stack.</p>
-  <p>These are randomized suggestions, not ranked builds. Pick skills, expertise, prepared spells, replacements and any unlisted choices yourself. The personal challenge is optional.</p>
+  <p>These are randomized suggestions, not ranked builds. Pick skills, expertise, prepared spells, replacements and any unlisted choices yourself.</p>
   <h3>Tune your odds</h3>
   <p>Any mix favors one or two classes. Primary weights group Fighter, Rogue, Barbarian and Monk as martial, Paladin and Ranger as hybrid, and the others as casters. A specific primary overrides weights. We favor different primary classes within a party.</p>
   <h3>Sources</h3>
   <p>Based on the community wiki for ${wikiLink('Classes', 'classes')}, ${wikiLink('Races', 'races')} and ${wikiLink('Feats', 'feats')}. Oathbreaker requires a story action and is omitted. Inspired by <a href="https://github.com/jokaah/bg3_random_build" target="_blank" rel="noreferrer">jokaah’s random build generator</a>.</p>`,
   )
+  $('read-guide').onclick = showGuide
+}
+$('help').onclick = showHelp
+$('back').onclick = () => {
+  showHelp()
+  $('read-guide').focus()
+}
 
 try {
   if (!recent.length) throw Error('First visit')

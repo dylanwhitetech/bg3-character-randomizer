@@ -12,46 +12,46 @@ const paths = classes.flatMap(({ name, unlock, subclasses }) =>
 function draw(main, mode, pool, index, race = 'Human') {
   const rolls = [pool, index]
   const result = themeFor({ classes: [main], race, mode, random: () => rolls.shift() })
-  assert.equal(result.category, mode)
   assert.match(result.title, /^\S+( \S+){1,4}$/)
   assert.ok(result.title.length < 42, result.title)
-  assert.ok(result.challenge.length <= 175, result.challenge)
-  assert.match(result.challenge, /^[^.!?]+[.!?]( [^.!?]+[.!?])?$/)
+  assert.ok(result.description.length <= 175, result.description)
+  assert.doesNotMatch(result.description, /\byou(r|rs|rself)?\b/i)
+  assert.match(result.description, /^[^.!?]+[.!?]( [^.!?]+[.!?])?”?$/)
   return result
 }
 
-test('every subclass contributes a distinct title and a signature challenge', () => {
+test('every subclass contributes a distinct title and a signature description', () => {
   const titles = new Set()
-  const challenges = new Set()
+  const descriptions = new Set()
   for (const main of paths) {
     const personal = new Set()
     titles.add(draw(main, 'gear', 1 - Number.EPSILON, 0).title)
     for (const mode of modes) {
       for (let i = 0; i < 12; i++) {
-        personal.add(draw(main, mode, 0, i / 12).challenge)
+        personal.add(draw(main, mode, 0, i / 12).description)
       }
     }
-    // Three class prompts, one subclass prompt and one ancestry prompt.
+    // Three class descriptions, one subclass description and one ancestry description.
     assert.equal(personal.size, 5, main.name + '/' + main.subclass)
-    for (const challenge of personal) challenges.add(challenge)
+    for (const description of personal) descriptions.add(description)
   }
   assert.equal(titles.size, paths.length)
-  assert.equal(challenges.size, paths.length + 3 * classes.length + 1)
+  assert.equal(descriptions.size, paths.length + 3 * classes.length + 1)
 })
 
-test('every ancestry has a distinct roleplay prompt shared across its subraces', () => {
-  const prompts = new Set()
+test('every ancestry has a distinct roleplay description shared across its subraces', () => {
+  const descriptions = new Set()
   for (const { name, subraces } of races) {
-    const prompt = draw(paths[0], 'roleplay', 0, 0.99, name).challenge
-    prompts.add(prompt)
+    const description = draw(paths[0], 'roleplay', 0, 0.99, name).description
+    descriptions.add(description)
     for (const subrace of subraces) {
-      assert.equal(draw(paths[0], 'roleplay', 0, 0.99, subrace).challenge, prompt)
+      assert.equal(draw(paths[0], 'roleplay', 0, 0.99, subrace).description, description)
     }
   }
-  assert.equal(prompts.size, races.length)
+  assert.equal(descriptions.size, races.length)
 })
 
-test('class-level requirements apply to dips and unrelated classes cannot contribute prompts', () => {
+test('class-level requirements apply to dips and unrelated classes cannot contribute descriptions', () => {
   const drawCombat = (levels) => {
     const classes = [
       { name: 'Rogue', subclass: 'Thief', levels: 12 - levels },
@@ -60,15 +60,15 @@ test('class-level requirements apply to dips and unrelated classes cannot contri
     const rolls = [0, 0.99]
     return themeFor({ classes, random: () => rolls.shift(), mode: 'combat' })
   }
-  assert.doesNotMatch(drawCombat(1).challenge, /Action Surge/)
-  assert.match(drawCombat(2).challenge, /Action Surge/)
+  assert.doesNotMatch(drawCombat(1).description, /fencing master/)
+  assert.match(drawCombat(2).description, /fencing master/)
   assert.match(drawCombat(2).title, /^Rooftop Fox /)
 })
 
-test('even identical builds can roll four distinct challenges in each mode', () => {
+test('even identical builds can roll four distinct descriptions in each mode', () => {
   for (const main of paths) {
     for (const mode of [...modes, 'mixed']) {
-      const challenges = new Set()
+      const descriptions = new Set()
       const titles = new Set()
       for (let i = 0; i < 4; i++) {
         const result = themeFor({
@@ -76,28 +76,27 @@ test('even identical builds can roll four distinct challenges in each mode', () 
           race: 'Duergar',
           random: () => 0,
           mode,
-          excludeChallenges: challenges,
+          usedDescriptions: descriptions,
         })
-        assert.ok(modes.includes(result.category))
-        challenges.add(result.challenge)
+        descriptions.add(result.description)
         titles.add(result.title)
       }
-      assert.equal(challenges.size, 4)
+      assert.equal(descriptions.size, 4)
       assert.equal(titles.size, 4)
     }
   }
 })
 
-test('open challenges fit every subclass title and each has a dedicated epithet', () => {
-  const prompts = new Map()
+test('open descriptions fit every subclass title and each has a dedicated epithet', () => {
+  const descriptions = new Map()
   for (const main of paths) {
     for (const mode of modes) {
       for (let i = 0; i < 12; i++) {
-        const { challenge, title } = draw(main, mode, 0.99, i / 12)
-        prompts.set(challenge, title.split(' of ')[1])
+        const { description, title } = draw(main, mode, 0.99, i / 12)
+        descriptions.set(description, title.split(' of ')[1])
       }
     }
   }
-  assert.equal(prompts.size, 36)
-  assert.equal(new Set(prompts.values()).size, 36)
+  assert.equal(descriptions.size, 36)
+  assert.equal(new Set(descriptions.values()).size, 36)
 })

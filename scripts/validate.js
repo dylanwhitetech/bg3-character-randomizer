@@ -14,7 +14,7 @@ export function validate(c) {
     'Unknown race or subrace',
   )
   assert(backgrounds.includes(c.background))
-  assert(c.title && c.challenge && ['combat', 'roleplay', 'gear'].includes(c.category))
+  assert(c.title && c.description && c.description.length <= 175)
   assert.equal(c.steps.length, 12)
   assert.deepEqual(
     c.scores.map((s) => s.name),

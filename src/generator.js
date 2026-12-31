@@ -28,7 +28,6 @@ const racialSpells = {
 export const defaults = {
   size: 4,
   count: 0,
-  mode: 'mixed',
   race: '',
   primary: '',
   weights: [25, 35, 40],
@@ -200,8 +199,9 @@ export function rollCharacter(seed, settings = {}, previous = []) {
       steps.push({ name: c.name, classLevel: i + 1, choices })
     }
   }
-  const excludeChallenges = new Set(previous.map((p) => p.challenge))
-  const theme = themeFor({ classes: path, race, random, mode: options.mode, excludeChallenges })
+  const usedDescriptions = new Set(previous.map((p) => p.description))
+  // Older roll history may specify a title style. Keep it for exact replay.
+  const theme = themeFor({ classes: path, race, random, mode: options.mode, usedDescriptions })
   return { seed, ancestry: ancestry.name, race, background, scores, classes: path, steps, ...theme }
 }
 

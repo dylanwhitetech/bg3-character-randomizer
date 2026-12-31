@@ -25,9 +25,6 @@ import {
   Dices,
   Users,
   UserRound,
-  Sparkles,
-  Backpack,
-  Drama,
   Route,
   Feather,
   Gem,
@@ -60,13 +57,9 @@ const icons = {
   dice: Dices,
   party: Users,
   person: UserRound,
-  theme: Sparkles,
-  combat: Swords,
-  roleplay: Drama,
-  gear: Backpack,
   levels: Route,
   background: ScrollText,
-  race: Feather,
+  story: Feather,
   stats: Gem,
   type: ListFilter,
 }
@@ -74,7 +67,6 @@ export function icon(name, size = 18) {
   return createElement(icons[name], { width: size, height: size, 'aria-hidden': 'true', 'stroke-width': 1.7 })
     .outerHTML
 }
-export const modes = { mixed: 'Any theme', roleplay: 'Roleplay', combat: 'Combat', gear: 'Equipment' }
 export const wikiLink = (page, label) =>
   `<a href="https://bg3.wiki/wiki/${encodeURIComponent(page.replaceAll(' ', '_'))}" target="_blank" rel="noreferrer">${label}</a>`
 
@@ -108,10 +100,8 @@ export function sheet(c) {
           .join(' <i>/</i> ')}</div>
       </div>
     </div>
-    <div class="challenge">
-      ${icon(c.category, 23)}
-      <div><h3>${modes[c.category]} challenge</h3>
-      <p>${c.challenge}</p></div>
+    <div class="story">
+      ${icon('story', 22)}<p>${c.description}</p>
     </div>
     <div class="section-head"><h3>Starting abilities</h3></div>
     <div class="scores">

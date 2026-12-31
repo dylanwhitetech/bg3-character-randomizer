@@ -545,7 +545,7 @@ article.panel {
   margin: 0 6px;
   color: #99876b;
 }
-.challenge {
+.story {
   display: flex;
   gap: 15px;
   background: linear-gradient(100deg, #322a42, #252132);
@@ -555,21 +555,15 @@ article.panel {
   border-radius: 7px;
   margin: 25px 0 0;
 }
-.challenge svg {
+.story svg {
   margin-top: 1px;
 }
-.challenge h3 {
-  color: #d1b6fa;
-  letter-spacing: 1.6px;
-  font-size: 12px;
-}
-.challenge p {
+.story p {
   font:
     italic 500 20px/1.35 Alegreya,
     Georgia,
     serif;
   color: #f1eaf6;
-  margin-top: 4px;
 }
 .section-head {
   gap: 15px;
@@ -847,6 +841,9 @@ dialog.wide {
   #filters label {
     margin-top: 12px;
   }
+  #filters label:last-child {
+    grid-column: 1 / -1;
+  }
   #filters {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -968,15 +965,15 @@ dialog.wide {
   .path small {
     font-size: 15px;
   }
-  .challenge {
+  .story {
     padding: 12px;
     gap: 8px;
     margin-top: 16px;
   }
-  .challenge p {
+  .story p {
     font-size: 18px;
   }
-  .challenge svg {
+  .story svg {
     width: 18px;
   }
   .scores {
@@ -1086,6 +1083,120 @@ article.print {
   font: 600 14px var(--title);
   color: var(--gold);
 }
-.print .challenge p {
+.print .story p {
   font-size: 21px;
+}
+
+/* The full guide scrolls independently so Back and Close stay within reach. */
+#read-guide {
+  margin-top: 16px;
+  color: var(--gold);
+  width: 100%;
+}
+#back {
+  display: none;
+}
+dialog.guide {
+  width: min(840px, 95vw);
+  padding: 0;
+  overflow: hidden;
+}
+.guide > .tools {
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--border);
+}
+.guide #back {
+  display: inline-flex;
+  color: var(--gold);
+}
+.guide #content {
+  max-height: calc(84dvh - 70px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 clamp(16px, 4vw, 36px) 22px;
+  line-height: 1.55;
+  color: #d7d4de;
+  overflow-wrap: anywhere;
+}
+.guide h2,
+.guide h3 {
+  scroll-margin-top: 18px;
+}
+.guide #content h2 {
+  margin: 28px 0 12px;
+  font-size: 21px;
+}
+.guide #content h3 {
+  margin-bottom: 10px;
+}
+.guide strong {
+  color: var(--ink);
+}
+.guide blockquote {
+  background: #292337;
+  border-left: 3px solid #ad8acb;
+  padding: 1px 16px;
+  margin: 16px 0;
+}
+.guide ol {
+  padding-left: 24px;
+}
+.guide li {
+  margin-bottom: 10px;
+}
+.guide li::marker {
+  color: var(--gold);
+}
+.guide table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.guide th,
+.guide td {
+  border: 1px solid var(--border);
+  padding: 9px;
+  vertical-align: top;
+  min-width: 72px;
+  overflow-wrap: normal;
+}
+.guide th {
+  color: var(--gold);
+  text-align: left;
+  background: var(--field);
+}
+.guide tr:nth-child(even) {
+  background: #ffffff04;
+}
+.guide code {
+  color: #e1cbf6;
+  font-size: 0.9em;
+}
+.guide pre {
+  white-space: pre-wrap;
+  background: var(--field);
+  padding: 12px;
+}
+.guide summary {
+  color: var(--gold);
+}
+.guide summary::before {
+  content: '+';
+}
+.guide details[open] summary::before {
+  content: '−';
+}
+@media (max-width: 540px) {
+  .guide > .tools {
+    padding-inline: 12px;
+  }
+  .guide .tools h2 {
+    font-size: 16px;
+  }
+  .guide td,
+  .guide th {
+    padding: 6px;
+  }
 }

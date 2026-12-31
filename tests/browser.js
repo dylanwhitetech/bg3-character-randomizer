@@ -44,7 +44,31 @@ try {
     await page.locator('#party button').nth(1).click()
     assert.equal(await page.locator('#sheet').innerText(), original)
     await page.click('#help')
+    await page.click('#read-guide')
+    const guide = page.locator('dialog.guide')
+    assert.equal(await guide.locator('#modal-title').innerText(), 'Fateforge guide')
+    const example = guide.getByRole('link', { name: /full example sheet/ })
+    const [png] = await Promise.all([page.waitForEvent('popup'), example.click()])
+    await png.waitForSelector('img')
+    assert.equal(new URL(png.url()).origin, new URL(url).origin)
+    assert.equal(await png.locator('img').evaluate((img) => img.naturalWidth), 1760)
+    await png.close()
+    const jumps = guide.locator('a[href^="#"]')
+    assert.equal(await jumps.count(), 6)
+    for (const link of await jumps.all()) {
+      const target = await link.getAttribute('href')
+      await link.click()
+      assert(await guide.locator(target).evaluate((node) => document.activeElement === node))
+    }
+    assert(await guide.locator('#content').evaluate((el) => el.scrollWidth <= el.clientWidth))
+    assert.match(
+      await guide.getByText('class reference').getAttribute('href'),
+      /github\.com\/.+\/docs\/rules\.md$/,
+    )
+    await page.click('#back')
+    assert(await page.locator('#read-guide').isVisible())
     await page.keyboard.press('Escape')
+    assert.equal(await page.locator('#sheet').innerText(), original)
     await page.click('#advanced summary')
     await page.click('#pool')
     await page.click('#none')
@@ -62,7 +86,6 @@ try {
         .click()
       await page.selectOption('#count', String(size))
       await page.selectOption('#primary', 'Wizard')
-      await page.selectOption('#mode', 'roleplay')
       await page.selectOption('#race', 'High Half-Elf')
       await page.click('#roll')
       assert.equal(await count(), size)
@@ -73,7 +96,7 @@ try {
         const c = builds[i]
         validate(c)
         assert.equal((await title()).toLowerCase(), c.title.toLowerCase())
-        assert.equal(await page.locator('.challenge p').textContent(), c.challenge)
+        assert.equal(await page.locator('.story p').textContent(), c.description)
         const rows = await page.locator('.levels li').allTextContents()
         assert.equal(rows.length, 12)
         for (const [j, step] of c.steps.entries()) {
